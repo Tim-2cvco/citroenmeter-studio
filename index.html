@@ -117,6 +117,7 @@
     }
     .status-badge.warn { background: var(--orange-red); }
     .status-badge.reserve { background: #C89B22; }
+    .status-badge.over { background: #C64430; }
 
     /* Mascotte-afbeelding (echte @pastel_citroen_illustratie kaarten) */
     .mascot-frame {
@@ -567,11 +568,15 @@
 
   <script>
     (function () {
+      // Parameter voor waarschuwing bij te veel drinken binnen 60 minuten
+      const MAX_ML_PER_HOUR = 1000;
+
       // Korte bestandsnamen zonder 'assets/' — rechtstreeks in de hoofdmap naast index.html
       const ASSETS = {
         status_watertekort: 'status_tekort.jpg',
         status_voldoende: 'status_voldoende.jpg',
         status_reserve: 'status_reserve.jpg',
+        status_teveel: 'status_teveel.jpg',
         gender_man: 'man.jpg',
         gender_vrouw: 'vrouw.jpg',
         gender_anders: 'anders.jpg',
@@ -648,6 +653,19 @@
       function nowHHMM() {
         const d = new Date();
         return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+      }
+
+      function getMlLastHour() {
+        const now = new Date();
+        const nowMin = now.getHours() * 60 + now.getMinutes();
+        return logs.reduce((sum, item) => {
+          if (!item.time || !item.time.includes(':')) return sum;
+          const [h, m] = item.time.split(':').map(Number);
+          const itemMin = h * 60 + m;
+          const diff = nowMin - itemMin;
+          if (diff >= 0 && diff <= 60) return sum + Number(item.ml);
+          return sum;
+        }, 0);
       }
 
       // Thema
@@ -908,12 +926,21 @@
         const goal = profile ? profile.dailyGoal : 2500;
         const total = logs.reduce((s, l) => s + Number(l.ml), 0);
         const pct = Math.min(100, Math.round((total / goal) * 100));
+        const mlLastHour = getMlLastHour();
 
         const badge = document.getElementById('statusBadge');
         badge.className = 'status-badge';
         let heroSrc = ASSETS.status_voldoende;
         let heroLabel = 'Voldoende';
-        if (pct < 40) {
+        let subText = '';
+
+        if (mlLastHour > MAX_ML_PER_HOUR) {
+          badge.textContent = 'TE VEEL — RUSTIG AAN';
+          badge.classList.add('over');
+          heroSrc = ASSETS.status_teveel;
+          heroLabel = 'Te veel per uur';
+          subText = `${mlLastHour.toLocaleString('nl-BE')} ml in het laatste uur — neem even pauze`;
+        } else if (pct < 40) {
           badge.textContent = 'WATERTEKORT';
           badge.classList.add('warn');
           heroSrc = ASSETS.status_watertekort;
@@ -931,9 +958,9 @@
         document.getElementById('batteryText').textContent = `${total.toLocaleString('nl-BE')} / ${goal.toLocaleString('nl-BE')} ml (${pct}%)`;
         document.getElementById('progressFill').style.width = pct + '%';
         const left = Math.max(0, goal - total);
-        document.getElementById('batterySub').textContent = left > 0
+        document.getElementById('batterySub').textContent = subText || (left > 0
           ? `Nog ${left.toLocaleString('nl-BE')} ml te gaan vandaag`
-          : 'Dagdoel bereikt — lekker bezig!';
+          : 'Dagdoel bereikt — lekker bezig!');
 
         // 2-koloms drankjes (opent de slider + uur modal)
         const grid = document.getElementById('drinkGrid');
@@ -988,6 +1015,7 @@
             <div><strong>Doel:</strong> ${g.title}</div>
             <div><strong>Activiteit (WHO):</strong> ${a.title}</div>
             <div style="margin-top:8px;"><strong>Dagelijks waterdoel:</strong> ${profile.dailyGoal.toLocaleString('nl-BE')} ml</div>
+            <div><strong>Max. per uur (waarschuwing):</strong> ${MAX_ML_PER_HOUR.toLocaleString('nl-BE')} ml</div>
           `;
         }
       }
