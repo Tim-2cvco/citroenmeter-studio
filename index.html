@@ -4,6 +4,20 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Citroen Studio & CitroenMeter — Live 16:9 Configurator</title>
+  <!-- PWA / Losse app instellingen -->
+<link rel="manifest" href="./manifest.json" />
+<meta name="theme-color" content="#F8D84E" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="CitroenMeter" />
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23FDE7D2'/%3E%3Cellipse cx='256' cy='268' rx='150' ry='128' transform='rotate(-12 256 268)' fill='%23F8D84E' stroke='%234A3520' stroke-width='20'/%3E%3Ccircle cx='215' cy='255' r='16' fill='%234A3520'/%3E%3Ccircle cx='295' cy='240' r='16' fill='%234A3520'/%3E%3Cpath d='M232 292 Q265 322 298 282' fill='none' stroke='%234A3520' stroke-width='16' stroke-linecap='round'/%3E%3C/svg%3E" />
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    });
+  }
+</script>
   <!-- Google Font: Nunito (rond, zacht & vriendelijk) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
