@@ -1,0 +1,1354 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Citroen Studio & CitroenMeter — Live 16:9 Configurator</title>
+  <!-- Google Font: Nunito (rond, zacht & vriendelijk) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Nunito', 'ui-sans-serif', 'system-ui', 'sans-serif'] },
+          colors: {
+            lemon:  { DEFAULT: '#F8D84E', dark: '#D89624', light: '#FFF4BC' },
+            peach:  { DEFAULT: '#FDE7D2', dark: '#F6D1B0', light: '#FFF3E7' },
+            cream:  { DEFAULT: '#FCF7F0', card: '#FFFFFF', soft: '#F5EDE1' },
+            leaf:   { DEFAULT: '#76A843', dark: '#4F7A28', soft: '#E8F3DC' },
+            warn:   { DEFAULT: '#E85A3F', soft: '#FDE8E3' },
+            cocoa:  { DEFAULT: '#4A3520', muted: '#7D6348', soft: '#B0967C' },
+            aqua:   { DEFAULT: '#3A9BB0', light: '#63BDF2', soft: '#E0F4FA' },
+            earth:  { DEFAULT: '#A17445', soft: '#EFE3D3' },
+          },
+          boxShadow: {
+            card: '0 6px 20px -4px rgba(74, 53, 32, 0.08), 0 2px 6px -1px rgba(74, 53, 32, 0.04)',
+            phone: '0 24px 60px -12px rgba(74, 53, 32, 0.28), 0 0 0 10px #2C221A, 0 0 0 12px #524133',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Nunito', sans-serif;
+      background-color: #FDE7D2;
+      color: #4A3520;
+      margin: 0;
+      overflow-x: hidden;
+    }
+
+    /* Subtiele papieren korrel voor de @pastel_citroen_illustratie look */
+    .pastel-grain {
+      background-color: #FDE7D2;
+      background-image: radial-gradient(rgba(74, 53, 32, 0.03) 1px, transparent 0);
+      background-size: 16px 16px;
+    }
+
+    /* Mooie scrollbars */
+    .studio-scroll::-webkit-scrollbar,
+    .phone-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+    .studio-scroll::-webkit-scrollbar-track,
+    .phone-scroll::-webkit-scrollbar-track { background: transparent; }
+    .studio-scroll::-webkit-scrollbar-thumb,
+    .phone-scroll::-webkit-scrollbar-thumb { background: rgba(74, 53, 32, 0.18); border-radius: 9999px; }
+
+    /* Sliders in de Citroen Studio */
+    input[type="range"].studio-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 8px;
+      border-radius: 9999px;
+      background: #EFE3D3;
+      outline: none;
+      cursor: pointer;
+    }
+    input[type="range"].studio-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 9999px;
+      background: #76A843;
+      border: 3px solid #FCF7F0;
+      box-shadow: 0 2px 6px rgba(74, 53, 32, 0.25);
+      transition: transform 0.15s ease;
+    }
+    input[type="range"].studio-slider::-webkit-slider-thumb:hover { transform: scale(1.12); }
+
+    /* Basis emotie-animaties */
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+    .mascot-float { animation: floatSoft 3.2s ease-in-out infinite; }
+
+    @keyframes droopSway {
+      0%, 100% { transform: rotate(-1.5deg) translateY(0px); }
+      50% { transform: rotate(1.5deg) translateY(3px); }
+    }
+    .mascot-droop { animation: droopSway 3.4s ease-in-out infinite; }
+
+    @keyframes superBounce {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-8px) scale(1.03); }
+    }
+    .mascot-super { animation: superBounce 2s ease-in-out infinite; }
+
+    @keyframes overWobble {
+      0%, 100% { transform: scale(1, 1) rotate(0deg); }
+      25% { transform: scale(1.03, 0.97) rotate(-2deg); }
+      50% { transform: scale(0.98, 1.02) rotate(0deg); }
+      75% { transform: scale(1.03, 0.97) rotate(2deg); }
+    }
+    .mascot-overloaded { animation: overWobble 1.6s ease-in-out infinite; }
+
+    /* Overgangsanimaties ("minifilmpje") */
+    @keyframes transUp {
+      0% { transform: scale(0.86, 1.12) translateY(10px); }
+      40% { transform: scale(1.12, 0.88) translateY(-10px); }
+      70% { transform: scale(0.97, 1.03) translateY(2px); }
+      100% { transform: scale(1, 1) translateY(0); }
+    }
+    .trans-up { animation: transUp 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+
+    @keyframes transSuper {
+      0% { transform: scale(0.82) rotate(-7deg); }
+      35% { transform: scale(1.15) rotate(4deg) translateY(-12px); }
+      65% { transform: scale(0.95) rotate(-2deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+    .trans-super { animation: transSuper 0.78s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+
+    @keyframes sombreroDrop {
+      0% { transform: translateY(-48px) rotate(-18deg); opacity: 0; }
+      55% { transform: translateY(5px) rotate(6deg); opacity: 1; }
+      78% { transform: translateY(-3px) rotate(-2deg); }
+      100% { transform: translateY(0px) rotate(0deg); opacity: 1; }
+    }
+    .sombrero-drop { animation: sombreroDrop 0.75s cubic-bezier(0.22, 1.4, 0.36, 1) both; transform-origin: 115px 52px; }
+
+    @keyframes transDown {
+      0% { transform: translateY(-6px) scale(1.04); }
+      50% { transform: translateY(8px) scale(0.94, 1.04) rotate(-3deg); }
+      100% { transform: translateY(0) scale(1) rotate(0deg); }
+    }
+    .trans-down { animation: transDown 0.6s ease-out both; }
+
+    @keyframes transOver {
+      0% { transform: scale(0.86); }
+      25% { transform: scale(1.14, 0.88) rotate(-5deg); }
+      50% { transform: scale(1.08, 0.94) rotate(5deg); }
+      75% { transform: scale(1.04, 0.97) rotate(-2deg); }
+      100% { transform: scale(1, 1) rotate(0deg); }
+    }
+    .trans-over { animation: transOver 0.7s cubic-bezier(0.36, 0.07, 0.19, 0.97) both; }
+
+    @keyframes burstOut {
+      0% { transform: translate(0, 0) scale(0.4); opacity: 0; }
+      25% { opacity: 1; }
+      100% { transform: translate(var(--tx, 0px), var(--ty, -42px)) scale(1.2); opacity: 0; }
+    }
+    .fx-particle {
+      position: absolute;
+      left: 50%;
+      top: 46%;
+      pointer-events: none;
+      font-size: 18px;
+      animation: burstOut 0.9s ease-out forwards;
+      z-index: 30;
+    }
+
+    @keyframes ringPulse {
+      0% { transform: scale(0.7); opacity: 0.9; }
+      100% { transform: scale(1.45); opacity: 0; }
+    }
+    .fx-ring {
+      position: absolute;
+      inset: 12px;
+      border-radius: 9999px;
+      border: 4px solid var(--ring-color, #3A9BB0);
+      pointer-events: none;
+      animation: ringPulse 0.75s ease-out forwards;
+      z-index: 5;
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.95); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .pop-in { animation: popIn 0.2s ease-out forwards; }
+
+    /* Smartphone bezel verhouding */
+    .phone-frame {
+      width: min(100%, 380px);
+      height: min(calc(100vh - 48px), 780px);
+      border-radius: 42px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      background: #FCF7F0;
+    }
+    @media (max-width: 1023px) {
+      .phone-frame {
+        height: 700px;
+        margin: 0 auto;
+      }
+    }
+  </style>
+</head>
+<body class="pastel-grain min-h-screen lg:h-screen lg:overflow-hidden">
+  <!-- Hoofdcontainer: 16:9 Split-Screen op desktop -->
+  <div id="root" class="w-full h-full"></div>
+
+  <!-- Toast / Melding -->
+  <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <script>
+    // =========================================================================
+    // 1. CONSTANTEN & STANDAARDDATA
+    // =========================================================================
+    const STORAGE_KEY = 'citroen_studio_v3_split';
+
+    const DRINKS = [
+      { id: 'water',    label: 'Water',     emoji: '💧', defaultMl: 250, color: '#3A9BB0' },
+      { id: 'tea',      label: 'Thee',      emoji: '🍵', defaultMl: 200, color: '#76A843' },
+      { id: 'coffee',   label: 'Koffie',    emoji: '☕', defaultMl: 150, color: '#8C6239' },
+      { id: 'soda',     label: 'Frisdrank', emoji: '🥤', defaultMl: 330, color: '#E85A3F' },
+      { id: 'wine',     label: 'Wijn',      emoji: '🍷', defaultMl: 150, color: '#9E3A4D' },
+      { id: 'beer',     label: 'Bier',      emoji: '🍺', defaultMl: 330, color: '#D89624' },
+      { id: 'cocktail', label: 'Cocktail',  emoji: '🍹', defaultMl: 200, color: '#E07A5F' },
+    ];
+
+    const DEFAULT_STATE = {
+      studio: {
+        deficitThreshold: -250, // Onder deze balans => Watertekort
+        reserveThreshold: 350,  // Boven deze balans => Reserve (Sombrero)
+        hourlyLimit: 900,       // Boven deze inname/uur => Overbelast
+        weightFactor: 33,       // ml per kg lichaamsgewicht (EFSA/diëtetiek)
+        factors: {
+          water: 100,
+          tea: 95,
+          coffee: 85,
+          soda: 80,
+          wine: 60,
+          beer: 70,
+          cocktail: 50,
+        },
+      },
+      profiles: [
+        { id: 'p1', name: 'Tim',    weight: 78, goal: 2570, wakeTime: '07:00', sleepTime: '23:00', avatar: '🍋' },
+        { id: 'p2', name: 'Sofie',  weight: 65, goal: 2150, wakeTime: '07:30', sleepTime: '23:00', avatar: '🌿' },
+        { id: 'p3', name: 'Bram',   weight: 84, goal: 2770, wakeTime: '06:30', sleepTime: '22:30', avatar: '💧' },
+        { id: 'p4', name: 'Lotte',  weight: 62, goal: 2050, wakeTime: '08:00', sleepTime: '23:30', avatar: '☀️' },
+      ],
+      activeProfileId: 'p1',
+      entries: [],
+      challengesDone: {},
+    };
+
+    // Datum helpers
+    function toDateStr(d = new Date()) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+    function toTimeStr(d = new Date()) {
+      return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+    }
+    function timeToMinutes(tStr) {
+      const [h, m] = (tStr || '12:00').split(':').map(Number);
+      return (h || 0) * 60 + (m || 0);
+    }
+    function minutesToTime(mins) {
+      const clamped = Math.max(0, Math.min(1439, Math.round(mins)));
+      const h = Math.floor(clamped / 60);
+      const m = clamped % 60;
+      return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+    }
+    function formatMl(v) {
+      return `${Math.round(v).toLocaleString('nl-BE')} ml`;
+    }
+    function formatSignedMl(v) {
+      const r = Math.round(v);
+      return r > 0 ? `+${r} ml` : `${r} ml`;
+    }
+
+    // Voorbeeld-entries voor vandaag zodat de app meteen leeft
+    function seedEntries() {
+      const today = toDateStr();
+      const yest = new Date(); yest.setDate(yest.getDate() - 1);
+      const yestStr = toDateStr(yest);
+      return [
+        { id: 'e1', profileId: 'p1', date: today, time: '07:45', type: 'water',  amount: 300 },
+        { id: 'e2', profileId: 'p1', date: today, time: '09:30', type: 'coffee', amount: 150 },
+        { id: 'e3', profileId: 'p1', date: today, time: '11:15', type: 'water',  amount: 350 },
+        { id: 'e4', profileId: 'p1', date: today, time: '13:00', type: 'tea',    amount: 250 },
+        { id: 'e5', profileId: 'p1', date: yestStr, time: '08:00', type: 'water', amount: 400 },
+        { id: 'e6', profileId: 'p1', date: yestStr, time: '12:30', type: 'water', amount: 500 },
+        { id: 'e7', profileId: 'p1', date: yestStr, time: '16:00', type: 'tea',   amount: 300 },
+        { id: 'e8', profileId: 'p1', date: yestStr, time: '19:30', type: 'wine',  amount: 150 },
+      ];
+    }
+
+    // State laden & opslaan
+    let state = (() => {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            ...DEFAULT_STATE,
+            ...parsed,
+            studio: { ...DEFAULT_STATE.studio, ...(parsed.studio || {}), factors: { ...DEFAULT_STATE.studio.factors, ...(parsed.studio?.factors || {}) } },
+          };
+        }
+      } catch (e) { /* negeer */ }
+      const fresh = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      fresh.entries = seedEntries();
+      return fresh;
+    })();
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) { /* negeer */ }
+    }
+
+    // UI-status (niet persistent)
+    let fullStudioWidth = false;      // Schakelaar voor volledige breedte Studio
+    let phoneTab = 'home';            // 'home' | 'history' | 'stats' | 'challenges' | 'settings'
+    let historyDate = toDateStr();    // Geselecteerde datum in Historiek-tab
+    let simActive = false;            // Staat simulator-override aan?
+    let simDrinkMl = 1350;            // Simulator: werkelijk gedronken
+    let simTimeMin = 15 * 60 + 12;    // Simulator: tijdstip op de dag
+    let simHourlyMl = 250;            // Simulator: inname dit uur
+    let forcedMood = null;            // Geklikte referentiekaart of minifilmpje
+    let lastRenderedMood = null;
+    let pendingTransition = null;
+    let movieTimer = null;
+
+    function getActiveProfile() {
+      return state.profiles.find(p => p.id === state.activeProfileId) || state.profiles[0];
+    }
+
+    function getEntriesFor(profileId, dateStr) {
+      return state.entries
+        .filter(e => e.profileId === profileId && e.date === dateStr)
+        .sort((a, b) => timeToMinutes(a.time) - timeToMinutes(b.time));
+    }
+
+    function getHydrationMl(entry) {
+      const f = (state.studio.factors[entry.type] ?? 100) / 100;
+      return entry.amount * f;
+    }
+
+    function getHydrationTotal(profileId, dateStr) {
+      return getEntriesFor(profileId, dateStr).reduce((s, e) => s + getHydrationMl(e), 0);
+    }
+
+    function getPaceTarget(profile, dateStr, customMinutes = null) {
+      const wake = timeToMinutes(profile.wakeTime);
+      let sleep = timeToMinutes(profile.sleepTime);
+      if (sleep <= wake) sleep += 1440;
+      const totalAwake = Math.max(sleep - wake, 60);
+
+      if (dateStr < toDateStr() && customMinutes === null) return profile.goal;
+      if (dateStr > toDateStr() && customMinutes === null) return 0;
+
+      const now = new Date();
+      let currentMin = customMinutes !== null ? customMinutes : (now.getHours() * 60 + now.getMinutes());
+      if (currentMin < wake && sleep > 1440) currentMin += 1440;
+
+      const elapsed = Math.max(0, Math.min(totalAwake, currentMin - wake));
+      return Math.round(profile.goal * (elapsed / totalAwake));
+    }
+
+    function getRecentHourMl(profileId, dateStr) {
+      if (dateStr !== toDateStr()) return 0;
+      const nowM = new Date().getHours() * 60 + new Date().getMinutes();
+      return getEntriesFor(profileId, dateStr)
+        .filter(e => {
+          const em = timeToMinutes(e.time);
+          return em >= nowM - 60 && em <= nowM + 10;
+        })
+        .reduce((s, e) => s + e.amount, 0);
+    }
+
+    function computeStatus(profile, dateStr = toDateStr()) {
+      const goal = profile.goal;
+      const actual = simActive ? simDrinkMl : Math.round(getHydrationTotal(profile.id, dateStr));
+      const target = simActive
+        ? getPaceTarget(profile, dateStr, simTimeMin)
+        : getPaceTarget(profile, dateStr);
+      const balance = actual - target;
+      const hourly = simActive ? simHourlyMl : getRecentHourMl(profile.id, dateStr);
+      const overhydrated = hourly > state.studio.hourlyLimit;
+
+      let mood = 'enough';
+      if (overhydrated) mood = 'overloaded';
+      else if (balance < state.studio.deficitThreshold) mood = 'deficit';
+      else if (balance > state.studio.reserveThreshold) mood = 'reserve';
+
+      return {
+        goal, actual, target, balance, hourly, overhydrated,
+        mood: forcedMood || mood,
+        realMood: mood,
+      };
+    }
+
+    function showToast(msg, icon = '💧') {
+      const box = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      el.className = 'pop-in bg-cocoa text-cream px-4 py-2.5 rounded-2xl shadow-lg text-xs font-bold flex items-center gap-2';
+      el.innerHTML = `<span class="text-base">${icon}</span><span>${msg}</span>`;
+      box.appendChild(el);
+      setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity 0.25s'; setTimeout(() => el.remove(), 260); }, 2300);
+    }
+
+    // =========================================================================
+    // 2. DE 4 GELE CITROEN-MASCOTTES (@pastel_citroen_illustratie)
+    // =========================================================================
+    function renderLemonSvg(mood, size = 190, transitionClass = '') {
+      if (mood === 'deficit') {
+        return {
+          mood, title: 'WATERTEKORT', sub: 'Dorstig & vermoeid',
+          badgeBg: 'bg-earth text-white',
+          svg: `
+            <svg width="${size}" height="${size}" viewBox="0 0 240 220" fill="none" xmlns="http://www.w3.org/2000/svg" class="mascot-droop ${transitionClass} select-none">
+              <ellipse cx="115" cy="198" rx="46" ry="8" fill="#4A3520" opacity="0.14"/>
+              <!-- Tekstballon "Dorstig..." -->
+              <g>
+                <rect x="136" y="12" width="90" height="32" rx="15" fill="#FCF7F0" stroke="#7D6348" stroke-width="2.2"/>
+                <polygon points="150,43 141,55 162,44" fill="#FCF7F0" stroke="#7D6348" stroke-width="2.2" stroke-linejoin="round"/>
+                <polygon points="151,42 144,52 161,43" fill="#FCF7F0"/>
+                <text x="176" y="33" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="800" font-size="11.5" fill="#4A3520">Dorstig...</text>
+                <path d="M210 21 Q215 28 210 33 Q205 28 210 21 Z" fill="#63BDF2" stroke="#3A9BB0" stroke-width="1"/>
+              </g>
+              <!-- Voetjes & hangend armpje -->
+              <path d="M98 176 L96 192 L86 192" stroke="#4A3520" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M132 176 L134 192 L144 192" stroke="#4A3520" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M64 128 Q48 148 54 166" stroke="#4A3520" stroke-width="5" stroke-linecap="round" fill="none"/>
+              <!-- Arm met leeg triest glas -->
+              <path d="M164 134 Q178 134 186 126" stroke="#4A3520" stroke-width="5" stroke-linecap="round" fill="none"/>
+              <g transform="translate(182, 108)">
+                <path d="M2 2 L30 2 L26 38 Q16 42 6 38 Z" fill="#E3EEF2" stroke="#6E828C" stroke-width="2" opacity="0.9"/>
+                <ellipse cx="16" cy="2" rx="14" ry="3" fill="#FFFFFF" stroke="#6E828C" stroke-width="1.5"/>
+                <!-- Triest gezichtje op het glas -->
+                <circle cx="11" cy="18" r="1.5" fill="#4A3520"/>
+                <circle cx="21" cy="18" r="1.5" fill="#4A3520"/>
+                <path d="M11 27 Q16 22 21 27" stroke="#4A3520" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+              </g>
+              <!-- Slap blaadje -->
+              <path d="M114 48 L111 26" stroke="#6A7D39" stroke-width="5" stroke-linecap="round"/>
+              <path d="M111 32 C84 22 72 38 78 58 C94 52 104 42 111 32 Z" fill="#90A45A" stroke="#4A3520" stroke-width="1.8"/>
+              <path d="M88 38 Q84 44 82 50" stroke="#4A3520" stroke-width="1.2" opacity="0.5" fill="none"/>
+              <!-- Droge, licht doffe citroen -->
+              <path d="M114 47 C124 47 132 56 142 62 C163 75 170 98 170 118 C170 149 152 173 127 179 C121 185 107 185 101 179 C76 173 58 149 58 118 C58 98 65 75 86 62 C96 56 104 47 114 47 Z" fill="#E8CA68" stroke="#A17445" stroke-width="2.5"/>
+              <!-- Zweetdruppels -->
+              <path d="M74 88 Q79 96 74 101 Q69 96 74 88 Z" fill="#A8DEF7" stroke="#3A9BB0" stroke-width="1.2"/>
+              <path d="M148 76 Q152 83 148 87 Q144 83 148 76 Z" fill="#A8DEF7" stroke="#3A9BB0" stroke-width="1.2"/>
+              <path d="M158 104 Q162 110 158 114 Q154 110 158 104 Z" fill="#A8DEF7" stroke="#3A9BB0" stroke-width="1.2"/>
+              <!-- Vermoeide oogjes met wallen -->
+              <ellipse cx="78" cy="126" rx="10" ry="6" fill="#E5988B" opacity="0.45"/>
+              <ellipse cx="150" cy="126" rx="10" ry="6" fill="#E5988B" opacity="0.45"/>
+              <path d="M84 104 Q94 98 102 103" stroke="#4A3520" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+              <path d="M126 103 Q134 98 144 104" stroke="#4A3520" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+              <circle cx="93" cy="116" r="7.5" fill="white" stroke="#4A3520" stroke-width="2"/>
+              <circle cx="93" cy="118" r="3" fill="#4A3520"/>
+              <path d="M85 113 Q93 116 101 113" stroke="#4A3520" stroke-width="2" fill="#D9BC5F"/>
+              <circle cx="135" cy="116" r="7.5" fill="white" stroke="#4A3520" stroke-width="2"/>
+              <circle cx="135" cy="118" r="3" fill="#4A3520"/>
+              <path d="M127 113 Q135 116 143 113" stroke="#4A3520" stroke-width="2" fill="#D9BC5F"/>
+              <!-- Dorstig mondje + tong -->
+              <path d="M104 142 Q114 134 124 142 Q122 149 114 149 Q106 149 104 142 Z" fill="#6E3326" stroke="#4A3520" stroke-width="2"/>
+              <path d="M109 144 Q112 158 119 152 Q120 146 115 144 Z" fill="#E87D75" stroke="#4A3520" stroke-width="1.5"/>
+            </svg>`
+        };
+      }
+
+      if (mood === 'reserve') {
+        const dropSombrero = transitionClass === 'trans-super' ? 'sombrero-drop' : '';
+        return {
+          mood, title: 'RESERVE', sub: 'Extra energie!',
+          badgeBg: 'bg-gradient-to-r from-[#3A9BB0] to-leaf text-white',
+          svg: `
+            <svg width="${size}" height="${size}" viewBox="0 0 240 220" fill="none" xmlns="http://www.w3.org/2000/svg" class="mascot-super ${transitionClass} select-none">
+              <!-- Stralende gloed -->
+              <circle cx="115" cy="118" r="80" fill="#F8D84E" opacity="0.28"/>
+              <circle cx="115" cy="118" r="62" fill="#FFF4BC" opacity="0.45"/>
+              <ellipse cx="115" cy="198" rx="44" ry="8" fill="#4A3520" opacity="0.14"/>
+              <!-- Sterretjes & muzieknoot -->
+              <path d="M28 54 L31 61 L38 64 L31 67 L28 74 L25 67 L18 64 L25 61 Z" fill="#F5BE18"/>
+              <path d="M202 48 L204 54 L210 56 L204 58 L202 64 L200 58 L194 56 L200 54 Z" fill="#F5BE18"/>
+              <path d="M196 110 L196 92 L207 88 L207 106" stroke="#3A9BB0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              <circle cx="193" cy="110" r="4" fill="#3A9BB0"/>
+              <circle cx="204" cy="106" r="4" fill="#3A9BB0"/>
+              <!-- Groene superheldencape -->
+              <path d="M74 118 Q44 156 50 182 L115 164 L180 182 Q186 156 156 118 Z" fill="#76A843" stroke="#4A3520" stroke-width="2" stroke-linejoin="round"/>
+              <!-- Vrolijk springende beentjes -->
+              <path d="M98 172 L90 188 L80 185" stroke="#4A3520" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M132 172 L142 186 L152 182" stroke="#4A3520" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <!-- Armpjes & drinkfles -->
+              <path d="M62 118 Q40 98 44 80" stroke="#4A3520" stroke-width="5" stroke-linecap="round" fill="none"/>
+              <g transform="translate(22, 46) rotate(-18 14 24)">
+                <rect x="4" y="10" width="22" height="38" rx="8" fill="#A8DEF7" stroke="#3A9BB0" stroke-width="2"/>
+                <rect x="8" y="2" width="14" height="9" rx="3" fill="#3A9BB0"/>
+                <path d="M15 20 Q20 27 15 33 Q10 27 15 20 Z" fill="white" opacity="0.95"/>
+              </g>
+              <path d="M168 118 Q190 100 192 80" stroke="#4A3520" stroke-width="5" stroke-linecap="round" fill="none"/>
+              <!-- Stralende citroen -->
+              <path d="M115 48 C126 48 134 56 144 62 C167 74 175 98 175 118 C175 148 155 172 128 178 C122 184 108 184 102 178 C75 172 55 148 55 118 C55 98 63 74 86 62 C96 56 104 48 115 48 Z" fill="#F8D84E" stroke="#D89624" stroke-width="2.5"/>
+              <!-- Groene sjaal / cape-knoop -->
+              <path d="M74 134 Q115 148 156 134" stroke="#5A872E" stroke-width="5" stroke-linecap="round" fill="none"/>
+              <circle cx="115" cy="141" r="5" fill="#76A843" stroke="#4A3520" stroke-width="1.5"/>
+              <!-- FEESTELIJKE MEXICAANSE SOMBRERO -->
+              <g class="${dropSombrero}">
+                <ellipse cx="115" cy="58" rx="60" ry="14" fill="#E8B84B" stroke="#8E5A1B" stroke-width="2.5"/>
+                <ellipse cx="115" cy="55" rx="55" ry="10.5" fill="#F6CF65"/>
+                <path d="M62 57 L70 52 L78 57 L86 52 L94 57 L102 52 L110 57 L118 52 L126 57 L134 52 L142 57 L150 52 L158 57 L166 53" stroke="#E85A3F" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M66 61 Q115 71 164 61" stroke="#76A843" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+                <path d="M84 54 C86 26 96 16 115 16 C134 16 144 26 146 54 Z" fill="#F2C14E" stroke="#8E5A1B" stroke-width="2.5" stroke-linejoin="round"/>
+                <path d="M86 46 Q115 53 144 46 L145 53 Q115 60 85 53 Z" fill="#76A843"/>
+                <path d="M88 40 Q115 46 142 40" stroke="#E85A3F" stroke-width="3.5" fill="none"/>
+                <!-- Pompoms -->
+                <circle cx="58" cy="64" r="3.8" fill="#E85A3F" stroke="#8E5A1B" stroke-width="1"/>
+                <circle cx="76" cy="70" r="3.8" fill="#76A843" stroke="#4A3520" stroke-width="1"/>
+                <circle cx="96" cy="73" r="3.8" fill="#F8D84E" stroke="#8E5A1B" stroke-width="1"/>
+                <circle cx="115" cy="74" r="4" fill="#FCF7F0" stroke="#8E5A1B" stroke-width="1"/>
+                <circle cx="134" cy="73" r="3.8" fill="#F8D84E" stroke="#8E5A1B" stroke-width="1"/>
+                <circle cx="154" cy="70" r="3.8" fill="#76A843" stroke="#4A3520" stroke-width="1"/>
+                <circle cx="172" cy="64" r="3.8" fill="#E85A3F" stroke="#8E5A1B" stroke-width="1"/>
+              </g>
+              <!-- VROLIJKE RONDE OGEN DIE SPEELS OVER DE ZONNEBRIL KIJKEN -->
+              <path d="M86 80 Q95 75 103 80" stroke="#4A3520" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+              <path d="M127 80 Q135 75 144 80" stroke="#4A3520" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+              <!-- Ogen -->
+              <circle cx="95" cy="94" r="9.5" fill="white" stroke="#4A3520" stroke-width="2.2"/>
+              <circle cx="95" cy="93" r="5" fill="#4A3520"/>
+              <circle cx="97" cy="90.5" r="2" fill="white"/>
+              <circle cx="135" cy="94" r="9.5" fill="white" stroke="#4A3520" stroke-width="2.2"/>
+              <circle cx="135" cy="93" r="5" fill="#4A3520"/>
+              <circle cx="137" cy="90.5" r="2" fill="white"/>
+              <!-- Zonnebril iets lager op de neus gezet -->
+              <path d="M68 100 L108 100 L105 117 Q88 124 72 117 Z" fill="#2A3538" stroke="#182022" stroke-width="2.5" stroke-linejoin="round"/>
+              <path d="M122 100 L162 100 L159 117 Q142 124 126 117 Z" fill="#2A3538" stroke="#182022" stroke-width="2.5" stroke-linejoin="round"/>
+              <path d="M108 103 Q115 99 122 103" stroke="#182022" stroke-width="3" fill="none"/>
+              <path d="M77 103 L90 103 L84 115 L75 115 Z" fill="white" opacity="0.26"/>
+              <path d="M131 103 L144 103 L138 115 L129 115 Z" fill="white" opacity="0.26"/>
+              <!-- Blos & grote lach -->
+              <ellipse cx="75" cy="126" rx="8.5" ry="4.5" fill="#F29489" opacity="0.72"/>
+              <ellipse cx="155" cy="126" rx="8.5" ry="4.5" fill="#F29489" opacity="0.72"/>
+              <path d="M100 124 Q115 138 130 124 Z" fill="#E85A3F" stroke="#4A3520" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="M104 125 L126 125" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>`
+        };
+      }
+
+      if (mood === 'overloaded') {
+        return {
+          mood, title: 'OVERBELAST', sub: 'Te veel per uur!',
+          badgeBg: 'bg-warn text-white',
+          svg: `
+            <svg width="${size}" height="${size}" viewBox="0 0 240 220" fill="none" xmlns="http://www.w3.org/2000/svg" class="mascot-overloaded ${transitionClass} select-none">
+              <circle cx="115" cy="116" r="76" fill="#F8D84E" opacity="0.25"/>
+              <ellipse cx="115" cy="198" rx="48" ry="8" fill="#4A3520" opacity="0.14"/>
+              <!-- Tekstballon "Rustig aan..." -->
+              <g>
+                <rect x="136" y="14" width="96" height="32" rx="15" fill="#FCF7F0" stroke="#E85A3F" stroke-width="2.2"/>
+                <polygon points="152,45 142,57 164,46" fill="#FCF7F0" stroke="#E85A3F" stroke-width="2.2" stroke-linejoin="round"/>
+                <polygon points="153,44 145,54 163,45" fill="#FCF7F0"/>
+                <text x="180" y="34" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="800" font-size="11" fill="#4A3520">Rustig aan...</text>
+                <path d="M218 22 Q222 29 218 33 Q214 29 218 22 Z" fill="#63BDF2"/>
+              </g>
+              <!-- Zweet & waterdruppels -->
+              <path d="M36 78 Q41 86 36 91 Q31 86 36 78 Z" fill="#63BDF2"/>
+              <path d="M26 116 Q30 123 26 127 Q22 123 26 116 Z" fill="#63BDF2"/>
+              <path d="M198 88 Q203 96 198 101 Q193 96 198 88 Z" fill="#63BDF2"/>
+              <!-- Voetjes & armpjes -->
+              <path d="M96 174 L94 192 L84 192" stroke="#4A3520" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M134 174 L136 192 L146 192" stroke="#4A3520" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M56 120 Q40 112 42 100" stroke="#4A3520" stroke-width="5" stroke-linecap="round" fill="none"/>
+              <path d="M174 120 Q190 112 188 100" stroke="#4A3520" stroke-width="5" stroke-linecap="round" fill="none"/>
+              <!-- Blaadje -->
+              <path d="M115 48 L115 24" stroke="#4F7A28" stroke-width="5" stroke-linecap="round"/>
+              <path d="M115 30 C136 16 154 24 146 40 C132 45 122 40 115 30 Z" fill="#76A843" stroke="#4A3520" stroke-width="1.8"/>
+              <!-- Iets boller citroenlijfje -->
+              <path d="M115 46 C128 46 138 54 150 62 C176 76 184 100 184 122 C184 152 162 175 132 180 C123 184 107 184 98 180 C68 175 46 152 46 122 C46 100 54 76 80 62 C92 54 102 46 115 46 Z" fill="#F8D84E" stroke="#D89624" stroke-width="2.6"/>
+              <!-- Blauwige watergolvingslaag onderin -->
+              <path d="M60 134 Q115 168 170 134 Q162 168 115 174 Q68 168 60 134 Z" fill="#63BDF2" opacity="0.28"/>
+              <!-- Groene hoofdband -->
+              <path d="M60 88 Q115 74 170 88 L167 98 Q115 86 63 98 Z" fill="#76A843" stroke="#4A3520" stroke-width="1.8"/>
+              <!-- Duizelige spiraaloogjes -->
+              <circle cx="92" cy="112" r="10" fill="white" stroke="#4A3520" stroke-width="2"/>
+              <path d="M92 112 m-1 0 a1.5,1.5 0 1,0 3,0 a3.5,3.5 0 1,0 -7,0 a5.5,5.5 0 1,0 11,0" stroke="#4A3520" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+              <circle cx="138" cy="112" r="10" fill="white" stroke="#4A3520" stroke-width="2"/>
+              <path d="M138 112 m-1 0 a1.5,1.5 0 1,0 3,0 a3.5,3.5 0 1,0 -7,0 a5.5,5.5 0 1,0 11,0" stroke="#4A3520" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+              <ellipse cx="74" cy="128" rx="11" ry="7" fill="#E85A3F" opacity="0.45"/>
+              <ellipse cx="156" cy="128" rx="11" ry="7" fill="#E85A3F" opacity="0.45"/>
+              <!-- Oeps mondje -->
+              <ellipse cx="115" cy="138" rx="9" ry="7" fill="#E85A3F" stroke="#4A3520" stroke-width="2.2"/>
+              <!-- Vol glas water in de hand -->
+              <g transform="translate(132, 128)">
+                <path d="M0 0 L28 0 L24 34 Q14 38 4 34 Z" fill="#D4F0FC" stroke="#3A9BB0" stroke-width="2"/>
+                <path d="M2 10 L26 10 L24 32 Q14 36 4 32 Z" fill="#63BDF2" opacity="0.75"/>
+              </g>
+            </svg>`
+        };
+      }
+
+      // Voldoende / Op schema (standaard blije citroen met groene hoofdband & glas water)
+      return {
+        mood: 'enough', title: 'VOLDOENDE', sub: 'Op schema!',
+        badgeBg: 'bg-leaf text-white',
+        svg: `
+          <svg width="${size}" height="${size}" viewBox="0 0 240 220" fill="none" xmlns="http://www.w3.org/2000/svg" class="mascot-float ${transitionClass} select-none">
+            <ellipse cx="115" cy="198" rx="44" ry="8" fill="#4A3520" opacity="0.14"/>
+            <!-- Frisse waterdruppels & vonkjes -->
+            <path d="M44 74 Q49 82 44 87 Q39 82 44 74 Z" fill="#63BDF2"/>
+            <path d="M32 102 Q36 109 32 113 Q28 109 32 102 Z" fill="#A8DEF7"/>
+            <path d="M192 78 L194 84 L200 86 L194 88 L192 94 L190 88 L184 86 L190 84 Z" fill="#63BDF2"/>
+            <!-- Voetjes -->
+            <path d="M98 176 L96 192 L86 192" stroke="#4A3520" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M132 176 L134 192 L144 192" stroke="#4A3520" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Zwaaiend armpje -->
+            <path d="M62 122 Q40 112 36 96" stroke="#4A3520" stroke-width="5" stroke-linecap="round" fill="none"/>
+            <!-- Arm met vol glas water -->
+            <path d="M168 122 Q182 120 188 114" stroke="#4A3520" stroke-width="5" stroke-linecap="round" fill="none"/>
+            <g transform="translate(182, 102)">
+              <path d="M2 2 L32 2 L28 40 Q17 44 6 40 Z" fill="#E3F5FD" stroke="#3A9BB0" stroke-width="2"/>
+              <path d="M4 12 L30 12 L27 38 Q17 42 7 38 Z" fill="#63BDF2" opacity="0.8"/>
+              <rect x="9" y="16" width="7" height="7" rx="1.5" fill="white" opacity="0.65" transform="rotate(14 12 19)"/>
+              <rect x="18" y="23" width="7" height="7" rx="1.5" fill="white" opacity="0.65" transform="rotate(-10 21 26)"/>
+            </g>
+            <!-- Steeltje, blaadje & wit bloesempje -->
+            <path d="M115 48 L115 24" stroke="#4F7A28" stroke-width="5" stroke-linecap="round"/>
+            <path d="M115 30 C138 14 156 22 148 39 C134 44 123 39 115 30 Z" fill="#76A843" stroke="#4A3520" stroke-width="1.8"/>
+            <path d="M114 34 C128 46 138 40 136 52" stroke="#4F7A28" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <!-- Citroenlijfje -->
+            <path d="M115 48 C126 48 134 56 144 62 C167 74 175 98 175 118 C175 148 155 172 128 178 C122 184 108 184 102 178 C75 172 55 148 55 118 C55 98 63 74 86 62 C96 56 104 48 115 48 Z" fill="#F8D84E" stroke="#D89624" stroke-width="2.5"/>
+            <!-- Groene hoofdband met citroenschijfjes -->
+            <path d="M58 84 Q115 68 172 84 L169 98 Q115 84 61 98 Z" fill="#76A843" stroke="#4A3520" stroke-width="2" stroke-linejoin="round"/>
+            <circle cx="88" cy="84" r="5" fill="#F8D84E" stroke="#FCF7F0" stroke-width="1.2"/>
+            <circle cx="115" cy="80" r="5" fill="#F8D84E" stroke="#FCF7F0" stroke-width="1.2"/>
+            <circle cx="142" cy="84" r="5" fill="#F8D84E" stroke="#FCF7F0" stroke-width="1.2"/>
+            <!-- Knoopje links -->
+            <path d="M58 91 L46 84 L48 96 Z" fill="#76A843" stroke="#4A3520" stroke-width="1.6"/>
+            <!-- Blije oogjes & lach -->
+            <circle cx="94" cy="116" r="7" fill="#4A3520"/>
+            <circle cx="96" cy="113.5" r="2.3" fill="white"/>
+            <circle cx="136" cy="116" r="7" fill="#4A3520"/>
+            <circle cx="138" cy="113.5" r="2.3" fill="white"/>
+            <ellipse cx="78" cy="126" rx="9" ry="5" fill="#F29489" opacity="0.65"/>
+            <ellipse cx="152" cy="126" rx="9" ry="5" fill="#F29489" opacity="0.65"/>
+            <path d="M105 128 Q115 138 125 128" stroke="#4A3520" stroke-width="3" stroke-linecap="round" fill="none"/>
+          </svg>`
+      };
+    }
+
+    function getTransitionMeta(fromMood, toMood) {
+      if (!fromMood || fromMood === toMood) return { cls: '', particles: [], ringColor: null };
+      if (toMood === 'overloaded') {
+        return {
+          cls: 'trans-over', ringColor: '#E85A3F',
+          particles: [
+            { icon: '💦', tx: '-42px', ty: '-36px' },
+            { icon: '💧', tx: '44px',  ty: '-30px' },
+            { icon: '⚠️', tx: '0px',   ty: '-54px' },
+          ]
+        };
+      }
+      if (toMood === 'reserve') {
+        return {
+          cls: 'trans-super', ringColor: '#F8D84E',
+          particles: [
+            { icon: '🎉', tx: '-44px', ty: '-40px' },
+            { icon: '⭐', tx: '42px',  ty: '-38px' },
+            { icon: '✨', tx: '0px',   ty: '-60px' },
+          ]
+        };
+      }
+      if (fromMood === 'deficit' && toMood === 'enough') {
+        return {
+          cls: 'trans-up', ringColor: '#76A843',
+          particles: [
+            { icon: '✨', tx: '-34px', ty: '-38px' },
+            { icon: '🌿', tx: '32px',  ty: '-40px' },
+          ]
+        };
+      }
+      return {
+        cls: 'trans-down', ringColor: '#A17445',
+        particles: [{ icon: '💧', tx: '-24px', ty: '28px' }]
+      };
+    }
+
+    // =========================================================================
+    // 3. LINKERPANEEL: CITROEN STUDIO (~62%)
+    // =========================================================================
+    function renderStudioPanel() {
+      const s = state.studio;
+      const p = getActiveProfile();
+      const status = computeStatus(p, toDateStr());
+
+      const refCards = [
+        { mood: 'deficit',    title: 'WATERTEKORT', sub: 'Dorstig & vermoeid', pill: 'bg-earth text-white' },
+        { mood: 'enough',     title: 'VOLDOENDE',   sub: 'Op schema!',         pill: 'bg-leaf text-white' },
+        { mood: 'reserve',    title: 'RESERVE',     sub: 'Sombrero & energie', pill: 'bg-gradient-to-r from-[#3A9BB0] to-leaf text-white' },
+        { mood: 'overloaded', title: 'OVERBELAST',  sub: 'Te veel per uur!',   pill: 'bg-warn text-white' },
+      ];
+
+      return `
+        <div class="space-y-5 pb-10">
+          <!-- Studio Header -->
+          <div class="flex flex-wrap items-center justify-between gap-3 bg-cream rounded-3xl p-4 shadow-card border border-cocoa/5">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded-2xl bg-lemon/60 flex items-center justify-center text-2xl shadow-sm">🍋</div>
+              <div>
+                <h1 class="text-2xl font-extrabold text-cocoa leading-tight">Citroen Studio</h1>
+                <p class="text-xs font-semibold text-cocoa-muted">Live configurator &amp; wetenschappelijk hydratatiemodel (EFSA / WHO)</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="toggle-width-btn" class="text-xs font-bold bg-cream-soft hover:bg-lemon/40 text-cocoa px-3.5 py-2 rounded-2xl transition border border-cocoa/10">
+                ${fullStudioWidth ? '📱 Toon App Preview' : '↔️ Volledige breedte'}
+              </button>
+              <button id="reset-studio-btn" class="text-xs font-bold bg-warn-soft hover:bg-warn hover:text-white text-warn px-3.5 py-2 rounded-2xl transition">
+                Herstel
+              </button>
+            </div>
+          </div>
+
+          <!-- 4 Referentiekaarten Galerij (klikbaar!) -->
+          <section>
+            <div class="flex items-center justify-between mb-2.5 px-1">
+              <h2 class="text-sm font-extrabold uppercase tracking-wider text-cocoa/80">1. Emotie-referentiekaarten <span class="text-[11px] font-semibold normal-case text-cocoa-muted">(klik om direct rechts te testen)</span></h2>
+              ${forcedMood ? `<button id="clear-forced-mood" class="text-[11px] font-extrabold bg-cocoa text-cream px-2.5 py-1 rounded-full">✕ Stop preview</button>` : ''}
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              ${refCards.map(c => {
+                const isSelected = status.mood === c.mood;
+                const art = renderLemonSvg(c.mood, 110);
+                return `
+                  <button data-preview-mood="${c.mood}" class="bg-cream rounded-3xl p-3 shadow-card border-2 transition text-center flex flex-col items-center hover:-translate-y-0.5 ${isSelected ? 'border-leaf ring-2 ring-leaf/30' : 'border-transparent'}">
+                    <span class="text-[9.5px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full ${c.pill} mb-1">${c.title}</span>
+                    <span class="text-[10.5px] font-semibold text-cocoa-muted mb-1">${c.sub}</span>
+                    <div class="w-full flex items-center justify-center h-[108px]">${art.svg}</div>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </section>
+
+          <!-- Grid: Parameters + Simulator -->
+          <div class="grid grid-cols-1 xl:grid-cols-2 gap-4">
+            <!-- EFSA / WHO Parameters -->
+            <section class="bg-cream rounded-3xl p-5 shadow-card border border-cocoa/5 space-y-4">
+              <h2 class="text-base font-extrabold text-cocoa flex items-center gap-2">🎯 2. EFSA / WHO Parameters</h2>
+
+              <!-- Dagdoel + gewichtsknop -->
+              <div class="bg-peach-light rounded-2xl p-3.5 space-y-2">
+                <div class="flex items-center justify-between">
+                  <label class="text-xs font-extrabold text-cocoa">Dagdoel (${p.name})</label>
+                  <span class="text-sm font-black text-leaf">${formatMl(p.goal)}</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <input id="inp-goal" type="number" step="50" min="1000" max="6000" value="${p.goal}" class="w-28 bg-white rounded-xl px-3 py-1.5 text-sm font-bold text-cocoa border border-cocoa/10 outline-none focus:border-leaf" />
+                  <button id="btn-calc-weight" class="flex-1 text-[11px] font-extrabold bg-leaf hover:bg-leaf-dark text-white px-3 py-2 rounded-xl transition">
+                    Bereken via gewicht (${s.weightFactor} ml/kg)
+                  </button>
+                </div>
+              </div>
+
+              <!-- Wakkere uren -->
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="text-[11px] font-bold text-cocoa-muted block mb-1">Opstaantijd</label>
+                  <input id="inp-wake" type="time" value="${p.wakeTime}" class="w-full bg-cream-soft rounded-xl px-3 py-2 text-sm font-bold text-cocoa border border-cocoa/10" />
+                </div>
+                <div>
+                  <label class="text-[11px] font-bold text-cocoa-muted block mb-1">Bedtijd</label>
+                  <input id="inp-sleep" type="time" value="${p.sleepTime}" class="w-full bg-cream-soft rounded-xl px-3 py-2 text-sm font-bold text-cocoa border border-cocoa/10" />
+                </div>
+              </div>
+
+              <!-- Ondergrens Watertekort -->
+              <div>
+                <div class="flex justify-between text-xs font-bold mb-1">
+                  <span>Ondergrens Watertekort</span>
+                  <span class="text-earth font-extrabold">${s.deficitThreshold} ml</span>
+                </div>
+                <input id="sl-deficit" type="range" min="-800" max="-50" step="25" value="${s.deficitThreshold}" class="studio-slider" />
+              </div>
+
+              <!-- Bovengrens Reserve -->
+              <div>
+                <div class="flex justify-between text-xs font-bold mb-1">
+                  <span>Bovengrens Reserve (Sombrero)</span>
+                  <span class="text-aqua font-extrabold">+${s.reserveThreshold} ml</span>
+                </div>
+                <input id="sl-reserve" type="range" min="100" max="1000" step="25" value="${s.reserveThreshold}" class="studio-slider" />
+              </div>
+
+              <!-- Uurlijkse nierlimiet -->
+              <div>
+                <div class="flex justify-between text-xs font-bold mb-1">
+                  <span>Uurlijkse nierlimiet (Overbelast)</span>
+                  <span class="text-warn font-extrabold">${s.hourlyLimit} ml/u</span>
+                </div>
+                <input id="sl-hourly-limit" type="range" min="400" max="1500" step="50" value="${s.hourlyLimit}" class="studio-slider" />
+              </div>
+            </section>
+
+            <!-- Live Balans & Uurlimiet Simulator -->
+            <section class="bg-cream rounded-3xl p-5 shadow-card border border-cocoa/5 space-y-4">
+              <div class="flex items-center justify-between">
+                <h2 class="text-base font-extrabold text-cocoa">🧪 3. Live Balans Simulator</h2>
+                <label class="flex items-center gap-2 cursor-pointer select-none">
+                  <input id="chk-sim" type="checkbox" ${simActive ? 'checked' : ''} class="w-4 h-4 accent-[#76A843]" />
+                  <span class="text-xs font-extrabold ${simActive ? 'text-leaf' : 'text-cocoa-muted'}">${simActive ? 'Actief' : 'Uit'}</span>
+                </label>
+              </div>
+              <p class="text-[11px] font-semibold text-cocoa-muted -mt-2">Zet de simulator aan of beweeg een slider om direct rechts in de app te zien hoe de citroen evolueert.</p>
+
+              <div>
+                <div class="flex justify-between text-xs font-bold mb-1">
+                  <span>Werkelijk gedronken</span>
+                  <span class="text-cocoa font-extrabold">${formatMl(simDrinkMl)}</span>
+                </div>
+                <input id="sl-sim-drink" type="range" min="0" max="4000" step="50" value="${simDrinkMl}" class="studio-slider" />
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs font-bold mb-1">
+                  <span>Tijdstip op de dag</span>
+                  <span class="text-cocoa font-extrabold">${minutesToTime(simTimeMin)}</span>
+                </div>
+                <input id="sl-sim-time" type="range" min="360" max="1410" step="15" value="${simTimeMin}" class="studio-slider" />
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs font-bold mb-1">
+                  <span>Inname dit uur</span>
+                  <span class="${simHourlyMl > s.hourlyLimit ? 'text-warn' : 'text-leaf'} font-extrabold">${simHourlyMl} / ${s.hourlyLimit} ml</span>
+                </div>
+                <input id="sl-sim-hourly" type="range" min="0" max="1600" step="50" value="${simHourlyMl}" class="studio-slider" />
+              </div>
+
+              <!-- Samenvattende formule -->
+              <div class="bg-peach-light rounded-2xl p-3.5 text-xs font-semibold text-cocoa space-y-1">
+                <div class="flex justify-between"><span>Streefwaarde (${simActive ? minutesToTime(simTimeMin) : toTimeStr()}):</span><b>${formatMl(status.target)}</b></div>
+                <div class="flex justify-between"><span>Werkelijk − Streefwaarde:</span><b class="${status.balance >= 0 ? 'text-leaf' : 'text-earth'}">${formatSignedMl(status.balance)}</b></div>
+                <div class="flex justify-between"><span>Resulterende citroen:</span><b class="uppercase">${status.mood}</b></div>
+              </div>
+            </section>
+          </div>
+
+          <!-- Hydratatiefactoren (7 dranktypes) -->
+          <section class="bg-cream rounded-3xl p-5 shadow-card border border-cocoa/5">
+            <h2 class="text-base font-extrabold text-cocoa mb-3">🍹 4. Hydratatiefactoren (7 dranktypes)</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-7 gap-2.5">
+              ${DRINKS.map(d => `
+                <div class="bg-peach-light/70 rounded-2xl p-3 text-center space-y-1.5">
+                  <div class="text-2xl">${d.emoji}</div>
+                  <div class="text-xs font-extrabold text-cocoa">${d.label}</div>
+                  <div class="text-sm font-black text-leaf">${s.factors[d.id]}%</div>
+                  <input data-factor-id="${d.id}" type="range" min="20" max="100" step="5" value="${s.factors[d.id]}" class="studio-slider" />
+                </div>
+              `).join('')}
+            </div>
+          </section>
+
+          <!-- 4 Vriendenprofielen (en petit comité) -->
+          <section class="bg-cream rounded-3xl p-5 shadow-card border border-cocoa/5">
+            <h2 class="text-base font-extrabold text-cocoa mb-3">👥 5. Vriendenprofielen (en petit comité)</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3">
+              ${state.profiles.map(pr => {
+                const active = pr.id === state.activeProfileId;
+                return `
+                  <div class="rounded-2xl p-3.5 border-2 transition ${active ? 'bg-leaf-soft/70 border-leaf' : 'bg-cream-soft/60 border-transparent'}">
+                    <div class="flex items-center justify-between mb-2">
+                      <span class="text-xl">${pr.avatar}</span>
+                      <button data-select-profile="${pr.id}" class="text-[10px] font-extrabold px-2.5 py-1 rounded-full ${active ? 'bg-leaf text-white' : 'bg-white text-cocoa hover:bg-leaf-soft'}">
+                        ${active ? 'Actief' : 'Selecteer'}
+                      </button>
+                    </div>
+                    <input data-profile-name="${pr.id}" type="text" value="${pr.name}" class="w-full bg-white rounded-xl px-2.5 py-1 text-xs font-extrabold text-cocoa mb-1.5 border border-cocoa/10" />
+                    <div class="flex items-center gap-1.5 text-[11px] font-bold text-cocoa-muted">
+                      <span>Gewicht:</span>
+                      <input data-profile-weight="${pr.id}" type="number" min="35" max="180" value="${pr.weight}" class="w-14 bg-white rounded-lg px-2 py-0.5 text-cocoa border border-cocoa/10" />
+                      <span>kg</span>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 4. RECHTERPANEEL: LIVE SMARTPHONE APP PREVIEW (~38%)
+    // =========================================================================
+    function renderHourlyGauge(hourlyMl, limit) {
+      const ratio = hourlyMl / Math.max(limit, 100);
+      const pct = Math.min(Math.max(ratio * 100, 0), 100);
+      let bar = '#76A843', pill = 'bg-leaf-soft text-leaf-dark', txt = 'Prima';
+      if (ratio > 1) { bar = '#E85A3F'; pill = 'bg-warn-soft text-warn'; txt = 'Spreiden!'; }
+      else if (ratio >= 0.75) { bar = '#D89624'; pill = 'bg-lemon-light text-cocoa'; txt = 'Bijna max'; }
+
+      return `
+        <div class="bg-white rounded-3xl p-2 shadow-card border border-cocoa/5 flex flex-col items-center w-[76px] shrink-0">
+          <span class="text-[8.5px] font-extrabold uppercase tracking-wider text-cocoa-muted">Dit uur</span>
+          <div class="relative w-5 h-24 bg-cream-soft rounded-full overflow-hidden my-1.5 border border-cocoa/5">
+            <div class="absolute left-0 right-0 bottom-[75%] border-t border-dashed border-lemon-dark/70 z-10"></div>
+            <div class="absolute left-0 right-0 bottom-0 rounded-full transition-all duration-300" style="height:${Math.max(pct, hourlyMl > 0 ? 6 : 0)}%; background:${bar};"></div>
+          </div>
+          <span class="text-[10px] font-extrabold text-cocoa leading-none">${Math.round(hourlyMl)}</span>
+          <span class="text-[8px] font-bold text-cocoa-muted mb-1">/ ${limit} ml</span>
+          <span class="text-[8px] font-extrabold px-1.5 py-0.5 rounded-full ${pill}">${txt}</span>
+        </div>
+      `;
+    }
+
+    function renderPhoneHome() {
+      const p = getActiveProfile();
+      const status = computeStatus(p, toDateStr());
+      const todayEntries = getEntriesFor(p.id, toDateStr());
+
+      if (lastRenderedMood && lastRenderedMood !== status.mood) {
+        pendingTransition = { from: lastRenderedMood, to: status.mood };
+      }
+      lastRenderedMood = status.mood;
+      const meta = pendingTransition ? getTransitionMeta(pendingTransition.from, pendingTransition.to) : { cls: '', particles: [], ringColor: null };
+      pendingTransition = null;
+
+      const lemon = renderLemonSvg(status.mood, 172, meta.cls);
+      const particlesHtml = meta.particles.map(pt => `<span class="fx-particle" style="--tx:${pt.tx};--ty:${pt.ty};">${pt.icon}</span>`).join('');
+      const ringHtml = meta.ringColor ? `<span class="fx-ring" style="--ring-color:${meta.ringColor};"></span>` : '';
+      const pctGoal = Math.min(100, Math.round((status.actual / Math.max(status.goal, 1)) * 100));
+
+      return `
+        <div class="space-y-3">
+          ${simActive ? `<div class="bg-aqua-soft text-aqua text-[10px] font-extrabold px-3 py-1 rounded-full text-center">🧪 Simulator actief (${minutesToTime(simTimeMin)})</div>` : ''}
+
+          <!-- Statusbalkje + Test overgang -->
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full shadow-sm ${lemon.badgeBg}">
+              ${lemon.title} · ${formatSignedMl(status.balance)}
+            </span>
+            <button id="phone-test-movie" class="text-[10px] font-extrabold bg-white px-2.5 py-1 rounded-full shadow-sm border border-cocoa/10 hover:bg-lemon-light transition">
+              🎬 Test overgang
+            </button>
+          </div>
+
+          <!-- Mascotte + Uurlijkse Inname Meter -->
+          <div class="flex items-center justify-center gap-2">
+            <div class="relative flex-1 flex items-center justify-center min-h-[176px]">
+              ${ringHtml}
+              ${lemon.svg}
+              ${particlesHtml}
+            </div>
+            ${renderHourlyGauge(status.hourly, state.studio.hourlyLimit)}
+          </div>
+
+          ${status.mood === 'overloaded' ? `
+            <div class="bg-warn-soft border border-warn/30 text-cocoa rounded-2xl px-3 py-2 text-[10.5px] font-bold flex items-center gap-2 pop-in">
+              <span class="text-base">🫧</span>
+              <span>Rustig spreiden! Je nieren verwerken liefst max. ${state.studio.hourlyLimit} ml/uur.</span>
+            </div>
+          ` : ''}
+
+          <!-- Waterbatterij & Balansbalk -->
+          <div class="bg-white rounded-3xl p-3.5 shadow-card border border-cocoa/5">
+            <div class="flex items-baseline justify-between mb-1.5">
+              <span class="text-xs font-extrabold text-cocoa">Waterbatterij</span>
+              <span class="text-[11px] font-bold text-cocoa-muted">${formatMl(status.actual)} / ${formatMl(status.goal)} (${pctGoal}%)</span>
+            </div>
+            <div class="w-full h-3 bg-cream-soft rounded-full overflow-hidden">
+              <div class="h-full rounded-full transition-all duration-300" style="width:${pctGoal}%; background:${status.balance >= 0 ? '#76A843' : '#A17445'};"></div>
+            </div>
+            <p class="text-[10.5px] font-semibold text-cocoa-muted mt-1.5">
+              ${status.balance >= 0 ? `Je zit <b>${Math.round(status.balance)} ml voor</b> op je schema.` : `Drink <b>${Math.abs(Math.round(status.balance))} ml</b> om weer op schema te komen.`}
+            </p>
+          </div>
+
+          <!-- Snel loggen (7 dranktypes) -->
+          <div class="bg-white rounded-3xl p-3 shadow-card border border-cocoa/5">
+            <p class="text-[10px] font-extrabold uppercase tracking-wider text-cocoa-muted mb-2">Snel loggen</p>
+            <div class="grid grid-cols-4 gap-1.5">
+              ${DRINKS.map(d => `
+                <button data-quick-drink="${d.id}" class="bg-peach-light/80 hover:bg-lemon-light rounded-2xl py-2 px-1 flex flex-col items-center transition active:scale-95">
+                  <span class="text-lg leading-none mb-0.5">${d.emoji}</span>
+                  <span class="text-[9.5px] font-extrabold text-cocoa">${d.label}</span>
+                  <span class="text-[8px] font-bold text-cocoa-muted">+${d.defaultMl}</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Recente logs -->
+          <div class="bg-white rounded-3xl p-3 shadow-card border border-cocoa/5">
+            <p class="text-[10px] font-extrabold uppercase tracking-wider text-cocoa-muted mb-1.5">Vandaag (${todayEntries.length})</p>
+            <div class="space-y-1.5 max-h-28 overflow-y-auto phone-scroll pr-1">
+              ${todayEntries.slice().reverse().map(e => {
+                const d = DRINKS.find(x => x.id === e.type) || DRINKS[0];
+                return `
+                  <div class="flex items-center justify-between text-[11px] font-bold bg-cream-soft/60 rounded-xl px-2.5 py-1.5">
+                    <span>${d.emoji} ${d.label} <span class="text-cocoa-muted font-semibold">· ${e.time}</span></span>
+                    <span class="flex items-center gap-2">
+                      <span class="text-leaf">${e.amount} ml</span>
+                      <button data-del-entry="${e.id}" class="text-warn/70 hover:text-warn text-xs">✕</button>
+                    </span>
+                  </div>
+                `;
+              }).join('') || `<p class="text-[11px] text-cocoa-muted text-center py-2">Nog niets gelogd vandaag.</p>`}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderPhoneHistory() {
+      const p = getActiveProfile();
+      const entries = getEntriesFor(p.id, historyDate);
+      const total = Math.round(getHydrationTotal(p.id, historyDate));
+      return `
+        <div class="space-y-3">
+          <div class="bg-white rounded-3xl p-3.5 shadow-card border border-cocoa/5 space-y-2.5">
+            <h3 class="text-sm font-extrabold text-cocoa">📅 Terug in de tijd loggen</h3>
+            <input id="inp-history-date" type="date" value="${historyDate}" class="w-full bg-cream-soft rounded-xl px-3 py-2 text-xs font-bold text-cocoa border border-cocoa/10" />
+            <p class="text-xs font-bold text-cocoa-muted">Totaal gehydrateerd: <span class="text-leaf">${formatMl(total)}</span></p>
+            <div class="grid grid-cols-4 gap-1.5">
+              ${DRINKS.map(d => `
+                <button data-history-drink="${d.id}" class="bg-peach-light rounded-xl py-1.5 text-[10px] font-extrabold text-cocoa hover:bg-lemon-light">
+                  ${d.emoji} +${d.defaultMl}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+          <div class="bg-white rounded-3xl p-3.5 shadow-card border border-cocoa/5 space-y-1.5">
+            <p class="text-[10px] font-extrabold uppercase tracking-wider text-cocoa-muted">Logs op ${historyDate}</p>
+            ${entries.map(e => {
+              const d = DRINKS.find(x => x.id === e.type) || DRINKS[0];
+              return `
+                <div class="flex items-center justify-between text-xs font-bold bg-cream-soft/60 rounded-xl px-2.5 py-1.5">
+                  <span>${d.emoji} ${d.label} · ${e.time}</span>
+                  <span class="flex items-center gap-2 text-leaf">${e.amount} ml <button data-del-entry="${e.id}" class="text-warn">✕</button></span>
+                </div>
+              `;
+            }).join('') || `<p class="text-xs text-cocoa-muted text-center py-3">Geen drankjes op deze datum.</p>`}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderPhoneStats() {
+      const p = getActiveProfile();
+      const today = toDateStr();
+      const entries = getEntriesFor(p.id, today);
+      const totals = {};
+      DRINKS.forEach(d => totals[d.id] = 0);
+      entries.forEach(e => { totals[e.type] = (totals[e.type] || 0) + e.amount; });
+      const sumAll = Math.max(Object.values(totals).reduce((a, b) => a + b, 0), 1);
+
+      return `
+        <div class="bg-white rounded-3xl p-4 shadow-card border border-cocoa/5 space-y-3">
+          <h3 class="text-sm font-extrabold text-cocoa">📊 Verdeling vandaag</h3>
+          ${DRINKS.map(d => {
+            const val = totals[d.id];
+            const pct = Math.round((val / sumAll) * 100);
+            return `
+              <div class="space-y-1">
+                <div class="flex justify-between text-[11px] font-bold">
+                  <span>${d.emoji} ${d.label}</span>
+                  <span class="text-cocoa-muted">${val} ml (${pct}%)</span>
+                </div>
+                <div class="w-full h-2 bg-cream-soft rounded-full overflow-hidden">
+                  <div class="h-full rounded-full" style="width:${pct}%; background:${d.color};"></div>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function renderPhoneChallenges() {
+      const p = getActiveProfile();
+      const count = getEntriesFor(p.id, toDateStr()).length;
+      const items = [
+        { id: 'c1', label: 'Log minstens 3 drankjes', done: count >= 3 },
+        { id: 'c2', label: 'Start met een glas water', done: getEntriesFor(p.id, toDateStr()).some(e => e.type === 'water') },
+        { id: 'c3', label: 'Blijf onder je uurlimiet', done: getRecentHourMl(p.id, toDateStr()) <= state.studio.hourlyLimit },
+      ];
+      return `
+        <div class="space-y-2.5">
+          <h3 class="text-sm font-extrabold text-cocoa px-1">🏆 Dagelijkse uitdagingen</h3>
+          ${items.map(it => `
+            <div class="bg-white rounded-2xl p-3.5 shadow-card border border-cocoa/5 flex items-center justify-between">
+              <span class="text-xs font-bold text-cocoa">${it.label}</span>
+              <span class="text-[10px] font-extrabold px-2.5 py-1 rounded-full ${it.done ? 'bg-leaf-soft text-leaf-dark' : 'bg-cream-soft text-cocoa-muted'}">${it.done ? 'Behaald ✓' : 'Bezig'}</span>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function renderPhoneSettings() {
+      const p = getActiveProfile();
+      return `
+        <div class="bg-white rounded-3xl p-4 shadow-card border border-cocoa/5 space-y-2.5 text-xs font-bold text-cocoa">
+          <h3 class="text-sm font-extrabold">⚙️ Huidig profiel</h3>
+          <p>Naam: <b>${p.avatar} ${p.name}</b></p>
+          <p>Gewicht: <b>${p.weight} kg</b></p>
+          <p>Dagdoel: <b>${formatMl(p.goal)}</b></p>
+          <p>Wakkere uren: <b>${p.wakeTime} – ${p.sleepTime}</b></p>
+          <p class="text-[11px] text-cocoa-muted pt-2 border-t border-cocoa/10">Pas alle parameters live aan in de <b>Citroen Studio</b> aan de linkerkant.</p>
+        </div>
+      `;
+    }
+
+    function renderPhonePreview() {
+      const p = getActiveProfile();
+      let content = renderPhoneHome();
+      if (phoneTab === 'history') content = renderPhoneHistory();
+      else if (phoneTab === 'stats') content = renderPhoneStats();
+      else if (phoneTab === 'challenges') content = renderPhoneChallenges();
+      else if (phoneTab === 'settings') content = renderPhoneSettings();
+
+      const navItems = [
+        { id: 'home', icon: '🍋', label: 'Home' },
+        { id: 'history', icon: '📅', label: 'Kalender' },
+        { id: 'stats', icon: '📊', label: 'Stats' },
+        { id: 'challenges', icon: '🏆', label: 'Doelen' },
+        { id: 'settings', icon: '⚙️', label: 'Profiel' },
+      ];
+
+      return `
+        <div class="phone-frame shadow-phone">
+          <!-- Smartphone Notch & Header -->
+          <div class="bg-peach px-4 pt-3 pb-2.5 flex items-center justify-between shrink-0 border-b border-cocoa/5">
+            <div class="flex items-center gap-2">
+              <span class="text-lg">${p.avatar}</span>
+              <div>
+                <div class="text-xs font-extrabold text-cocoa leading-none">CitroenMeter</div>
+                <div class="text-[9.5px] font-bold text-cocoa-muted">${p.name} · ${toTimeStr()}</div>
+              </div>
+            </div>
+            <div class="w-14 h-3.5 bg-cocoa/90 rounded-full"></div>
+          </div>
+
+          <!-- Scrollbare app-inhoud -->
+          <div class="flex-1 overflow-y-auto phone-scroll p-3.5 bg-peach-light/60">
+            ${content}
+          </div>
+
+          <!-- Ondernavigatie -->
+          <nav class="bg-white border-t border-cocoa/10 px-2 py-2 grid grid-cols-5 shrink-0">
+            ${navItems.map(n => `
+              <button data-phone-tab="${n.id}" class="flex flex-col items-center gap-0.5 py-1 rounded-xl transition ${phoneTab === n.id ? 'text-leaf-dark bg-leaf-soft/70' : 'text-cocoa-muted hover:text-cocoa'}">
+                <span class="text-base leading-none">${n.icon}</span>
+                <span class="text-[9px] font-extrabold">${n.label}</span>
+              </button>
+            `).join('')}
+          </nav>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 5. HOOFDRENDER & EVENT BINDING
+    // =========================================================================
+    function renderApp() {
+      const root = document.getElementById('root');
+      root.innerHTML = `
+        <div class="w-full h-full flex flex-col lg:flex-row">
+          <!-- LINKERPANEEL: CITROEN STUDIO (~62%) -->
+          <main class="${fullStudioWidth ? 'w-full' : 'w-full lg:w-[62%]'} h-full overflow-y-auto studio-scroll p-4 sm:p-6">
+            ${renderStudioPanel()}
+          </main>
+
+          <!-- RECHTERPANEEL: LIVE MOBIELE APP PREVIEW (~38%) -->
+          ${fullStudioWidth ? '' : `
+            <aside class="w-full lg:w-[38%] lg:h-full bg-peach-dark/45 border-t lg:border-t-0 lg:border-l border-cocoa/10 flex items-center justify-center p-4 lg:p-6">
+              ${renderPhonePreview()}
+            </aside>
+          `}
+        </div>
+      `;
+      bindEvents();
+    }
+
+    function bindEvents() {
+      const toggleBtn = document.getElementById('toggle-width-btn');
+      if (toggleBtn) toggleBtn.addEventListener('click', () => { fullStudioWidth = !fullStudioWidth; renderApp(); });
+
+      const resetBtn = document.getElementById('reset-studio-btn');
+      if (resetBtn) resetBtn.addEventListener('click', () => {
+        state.studio = JSON.parse(JSON.stringify(DEFAULT_STATE.studio));
+        forcedMood = null;
+        simActive = false;
+        saveState();
+        showToast('Studio hersteld naar EFSA-standaard', '🔄');
+        renderApp();
+      });
+
+      const clearMood = document.getElementById('clear-forced-mood');
+      if (clearMood) clearMood.addEventListener('click', () => { forcedMood = null; renderApp(); });
+
+      // Referentiekaarten klikken
+      document.querySelectorAll('[data-preview-mood]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          forcedMood = btn.dataset.previewMood;
+          phoneTab = 'home';
+          renderApp();
+        });
+      });
+
+      // Parameters
+      const inpGoal = document.getElementById('inp-goal');
+      if (inpGoal) inpGoal.addEventListener('change', (e) => {
+        getActiveProfile().goal = Math.max(1000, Math.min(6000, Number(e.target.value) || 2500));
+        saveState(); renderApp();
+      });
+
+      const btnCalc = document.getElementById('btn-calc-weight');
+      if (btnCalc) btnCalc.addEventListener('click', () => {
+        const pr = getActiveProfile();
+        pr.goal = Math.round((pr.weight * state.studio.weightFactor) / 50) * 50;
+        saveState();
+        showToast(`Dagdoel voor ${pr.name}: ${formatMl(pr.goal)}`, '🎯');
+        renderApp();
+      });
+
+      const inpWake = document.getElementById('inp-wake');
+      if (inpWake) inpWake.addEventListener('change', (e) => { getActiveProfile().wakeTime = e.target.value; saveState(); renderApp(); });
+      const inpSleep = document.getElementById('inp-sleep');
+      if (inpSleep) inpSleep.addEventListener('change', (e) => { getActiveProfile().sleepTime = e.target.value; saveState(); renderApp(); });
+
+      const slDef = document.getElementById('sl-deficit');
+      if (slDef) slDef.addEventListener('input', (e) => { state.studio.deficitThreshold = Number(e.target.value); saveState(); renderApp(); });
+      const slRes = document.getElementById('sl-reserve');
+      if (slRes) slRes.addEventListener('input', (e) => { state.studio.reserveThreshold = Number(e.target.value); saveState(); renderApp(); });
+      const slLim = document.getElementById('sl-hourly-limit');
+      if (slLim) slLim.addEventListener('input', (e) => { state.studio.hourlyLimit = Number(e.target.value); saveState(); renderApp(); });
+
+      // Simulator
+      const chkSim = document.getElementById('chk-sim');
+      if (chkSim) chkSim.addEventListener('change', (e) => { simActive = e.target.checked; forcedMood = null; renderApp(); });
+      const slSimDrink = document.getElementById('sl-sim-drink');
+      if (slSimDrink) slSimDrink.addEventListener('input', (e) => { simActive = true; forcedMood = null; simDrinkMl = Number(e.target.value); renderApp(); });
+      const slSimTime = document.getElementById('sl-sim-time');
+      if (slSimTime) slSimTime.addEventListener('input', (e) => { simActive = true; forcedMood = null; simTimeMin = Number(e.target.value); renderApp(); });
+      const slSimHourly = document.getElementById('sl-sim-hourly');
+      if (slSimHourly) slSimHourly.addEventListener('input', (e) => { simActive = true; forcedMood = null; simHourlyMl = Number(e.target.value); renderApp(); });
+
+      // Hydratatiefactoren
+      document.querySelectorAll('[data-factor-id]').forEach(sl => {
+        sl.addEventListener('input', (e) => {
+          state.studio.factors[sl.dataset.factorId] = Number(e.target.value);
+          saveState(); renderApp();
+        });
+      });
+
+      // Vriendenprofielen
+      document.querySelectorAll('[data-select-profile]').forEach(btn => {
+        btn.addEventListener('click', () => { state.activeProfileId = btn.dataset.selectProfile; forcedMood = null; saveState(); renderApp(); });
+      });
+      document.querySelectorAll('[data-profile-name]').forEach(inp => {
+        inp.addEventListener('change', (e) => {
+          const pr = state.profiles.find(x => x.id === inp.dataset.profileName);
+          if (pr) { pr.name = e.target.value.trim() || pr.name; saveState(); renderApp(); }
+        });
+      });
+      document.querySelectorAll('[data-profile-weight]').forEach(inp => {
+        inp.addEventListener('change', (e) => {
+          const pr = state.profiles.find(x => x.id === inp.dataset.profileWeight);
+          if (pr) { pr.weight = Math.max(35, Math.min(180, Number(e.target.value) || 70)); saveState(); renderApp(); }
+        });
+      });
+
+      // Phone navigatie
+      document.querySelectorAll('[data-phone-tab]').forEach(btn => {
+        btn.addEventListener('click', () => { phoneTab = btn.dataset.phoneTab; renderApp(); });
+      });
+
+      // Test overgang minifilmpje
+      const movieBtn = document.getElementById('phone-test-movie');
+      if (movieBtn) movieBtn.addEventListener('click', () => {
+        if (movieTimer) clearTimeout(movieTimer);
+        const seq = ['deficit', 'enough', 'reserve', 'overloaded', 'enough'];
+        let i = 0;
+        const step = () => {
+          if (i >= seq.length) { forcedMood = null; renderApp(); showToast('Minifilmpje klaar!', '🎬'); return; }
+          forcedMood = seq[i++];
+          renderApp();
+          movieTimer = setTimeout(step, 1100);
+        };
+        step();
+      });
+
+      // Snel loggen
+      document.querySelectorAll('[data-quick-drink]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const d = DRINKS.find(x => x.id === btn.dataset.quickDrink);
+          if (!d) return;
+          forcedMood = null; simActive = false;
+          state.entries.push({
+            id: 'e' + Date.now(),
+            profileId: getActiveProfile().id,
+            date: toDateStr(),
+            time: toTimeStr(),
+            type: d.id,
+            amount: d.defaultMl,
+          });
+          saveState();
+          showToast(`${d.emoji} +${d.defaultMl} ml ${d.label} gelogd!`);
+          renderApp();
+        });
+      });
+
+      // Historiek
+      const histDateInp = document.getElementById('inp-history-date');
+      if (histDateInp) histDateInp.addEventListener('change', (e) => { historyDate = e.target.value; renderApp(); });
+      document.querySelectorAll('[data-history-drink]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const d = DRINKS.find(x => x.id === btn.dataset.historyDrink);
+          if (!d) return;
+          state.entries.push({
+            id: 'e' + Date.now(),
+            profileId: getActiveProfile().id,
+            date: historyDate,
+            time: toTimeStr(),
+            type: d.id,
+            amount: d.defaultMl,
+          });
+          saveState();
+          showToast(`${d.emoji} +${d.defaultMl} ml toegevoegd op ${historyDate}`);
+          renderApp();
+        });
+      });
+
+      // Entry verwijderen
+      document.querySelectorAll('[data-del-entry]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.entries = state.entries.filter(e => e.id !== btn.dataset.delEntry);
+          saveState(); renderApp();
+        });
+      });
+    }
+
+    // Start!
+    window.addEventListener('load', renderApp);
+  </script>
+</body>
+</html>
