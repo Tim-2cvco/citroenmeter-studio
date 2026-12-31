@@ -1,0 +1,19 @@
+{
+  "name": "CitroenMeter",
+  "short_name": "CitroenMeter",
+  "description": "Persoonlijke water- en hydratatie-app",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FDE7D2",
+  "theme_color": "#F8D84E",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23FDE7D2'/%3E%3Cellipse cx='256' cy='268' rx='150' ry='128' transform='rotate(-12 256 268)' fill='%23F8D84E' stroke='%234A3520' stroke-width='20'/%3E%3Cellipse cx='256' cy='268' rx='110' ry='85' transform='rotate(-12 256 268)' fill='%23FFF4BC' opacity='0.45'/%3E%3Ccircle cx='215' cy='255' r='16' fill='%234A3520'/%3E%3Ccircle cx='295' cy='240' r='16' fill='%234A3520'/%3E%3Cpath d='M232 292 Q265 322 298 282' fill='none' stroke='%234A3520' stroke-width='16' stroke-linecap='round'/%3E%3Cellipse cx='185' cy='282' rx='18' ry='11' fill='%23E85A3F' opacity='0.45'/%3E%3Cellipse cx='322' cy='262' rx='18' ry='11' fill='%23E85A3F' opacity='0.45'/%3E%3Cpath d='M240 132 C240 90 295 85 315 118 C280 128 258 135 240 132 Z' fill='%2376A843' stroke='%234A3520' stroke-width='12' stroke-linejoin='round'/%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
