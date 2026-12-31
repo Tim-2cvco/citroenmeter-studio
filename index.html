@@ -4,14 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>CitroenMeter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --font: 'Nunito', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font: 'Nunito', system-ui, -apple-system, sans-serif;
       --lemon: #F8D84E;
       --green: #76A843;
       --orange-red: #E85A3F;
 
-      /* Light mode (Pastel) */
+      /* Light mode (@pastel_citroen_illustratie) */
       --bg: #FDE7D2;
       --card: #FCF7F0;
       --card-elev: #FFFFFF;
@@ -115,13 +118,37 @@
     .status-badge.warn { background: var(--orange-red); }
     .status-badge.reserve { background: #C89B22; }
 
-    .mascot-box {
-      width: 120px;
-      height: 120px;
-      margin: 0 auto 6px;
+    /* Mascotte-afbeelding (echte @pastel_citroen_illustratie kaarten) */
+    .mascot-frame {
+      width: 156px;
+      height: 156px;
+      margin: 0 auto 10px;
+      border-radius: 24px;
+      overflow: hidden;
+      background: #FCF7F0;
+      border: 2px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    }
+    .mascot-frame.tall {
+      width: 170px;
+      height: 210px;
+    }
+    .mascot-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .mascot-fallback {
+      padding: 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #7C6A5B;
+      text-align: center;
+      line-height: 1.3;
     }
 
     .battery-text { font-size: 1rem; font-weight: 800; margin: 4px 0 8px; }
@@ -149,7 +176,7 @@
       margin: 0 0 12px;
     }
 
-    /* 2-koloms drankjes */
+    /* 2-koloms Snel loggen */
     .drink-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -181,7 +208,7 @@
     }
     .drink-meta { display: flex; flex-direction: column; }
     .drink-name { font-size: 0.94rem; font-weight: 800; line-height: 1.15; }
-    .drink-ml { font-size: 0.8rem; font-weight: 700; margin-top: 2px; }
+    .drink-ml { font-size: 0.78rem; font-weight: 700; margin-top: 2px; opacity: 0.9; }
 
     /* Logboek */
     .log-list { display: flex; flex-direction: column; gap: 8px; }
@@ -217,10 +244,7 @@
       overflow-y: auto;
       padding: 20px 16px 32px;
     }
-    .onboarding-wrap {
-      max-width: 440px;
-      margin: 0 auto;
-    }
+    .onboarding-wrap { max-width: 440px; margin: 0 auto; }
     .step-dots {
       display: flex;
       gap: 6px;
@@ -239,7 +263,7 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      margin: 14px 0 10px;
+      margin: 12px 0 10px;
     }
     .arrow-btn {
       width: 42px;
@@ -258,17 +282,15 @@
       background: var(--card-elev);
       border: 2px solid var(--green);
       border-radius: 22px;
-      padding: 18px 14px;
+      padding: 16px 12px;
       text-align: center;
-      min-height: 220px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
       user-select: none;
     }
-    .carousel-card h3 { margin: 8px 0 4px; font-size: 1.08rem; font-weight: 800; }
-    .carousel-card p { margin: 0; font-size: 0.84rem; color: var(--text-muted); line-height: 1.35; }
+    .carousel-card h3 { margin: 8px 0 4px; font-size: 1.05rem; font-weight: 800; }
+    .carousel-card p { margin: 0; font-size: 0.82rem; color: var(--text-muted); line-height: 1.35; }
     .bonus-tag {
       display: inline-block;
       margin-top: 8px;
@@ -301,7 +323,7 @@
       align-items: center;
       justify-content: center;
       gap: 16px;
-      margin: 14px 0;
+      margin: 12px 0;
     }
     .circle-btn {
       width: 44px;
@@ -315,7 +337,7 @@
       cursor: pointer;
     }
     .big-num { font-size: 2rem; font-weight: 800; min-width: 96px; text-align: center; }
-    input[type="range"] { width: 100%; accent-color: var(--green); margin-bottom: 14px; }
+    input[type="range"] { width: 100%; accent-color: var(--green); margin: 8px 0 10px; }
 
     .primary-btn {
       width: 100%;
@@ -356,7 +378,7 @@
       margin-top: 8px;
     }
 
-    /* Bewerk-modal */
+    /* Bottom sheet modal voor Toevoegen én Bewerken */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -395,8 +417,14 @@
       font-size: 0.98rem;
       font-weight: 700;
     }
-    .input-row { display: flex; gap: 8px; align-items: center; }
-    .quick-ml { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+    .volume-display {
+      text-align: center;
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: var(--green);
+      margin: 4px 0 0;
+    }
+    .quick-ml { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; justify-content: center; }
     .chip-btn {
       background: var(--card-elev);
       color: var(--text);
@@ -466,21 +494,24 @@
     <main id="tab-home">
       <section class="card hero-card">
         <div id="statusBadge" class="status-badge">VOLDOENDE</div>
-        <div id="heroMascot" class="mascot-box"></div>
+        <div id="heroMascot"></div>
         <div id="batteryText" class="battery-text">0 / 2.500 ml (0%)</div>
         <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
         <p id="batterySub" class="battery-sub">Nog 2.500 ml te gaan vandaag</p>
       </section>
 
       <section class="card">
-        <h2 class="section-title">Snel loggen</h2>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <h2 class="section-title" style="margin:0;">Snel loggen</h2>
+          <span style="font-size:0.74rem; color:var(--text-muted);">Kies drank → slide ml & uur</span>
+        </div>
         <div id="drinkGrid" class="drink-grid"></div>
       </section>
 
       <section class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
           <h2 class="section-title" style="margin:0;">Vandaag gelogd</h2>
-          <span style="font-size:0.75rem; color:var(--text-muted);">Tik om aan te passen</span>
+          <span style="font-size:0.74rem; color:var(--text-muted);">Tik om aan te passen</span>
         </div>
         <div id="logList" class="log-list"></div>
       </section>
@@ -497,34 +528,33 @@
     </main>
   </div>
 
-  <!-- MODAL: DRANKJE AANPASSEN -->
-  <div id="editModal" class="modal-backdrop">
+  <!-- MODAL: DRANKJE TOEVOEGEN OF AANPASSEN (MET SLIDER + UUR) -->
+  <div id="drinkModal" class="modal-backdrop">
     <div class="modal-sheet">
-      <h3 style="margin:0 0 10px;">Drankje aanpassen</h3>
-      <label class="field-label" for="editType">Soort drank</label>
-      <select id="editType" class="select-input"></select>
+      <h3 id="modalTitle" style="margin:0 0 6px;">Drankje toevoegen</h3>
 
-      <label class="field-label" for="editVolume">Hoeveelheid (ml)</label>
-      <div class="input-row">
-        <button id="volMinusBtn" class="circle-btn" type="button">−</button>
-        <input id="editVolume" class="text-input" type="number" min="10" step="10" style="text-align:center;" />
-        <button id="volPlusBtn" class="circle-btn" type="button">+</button>
-      </div>
+      <label class="field-label" for="modalType">Soort drank</label>
+      <select id="modalType" class="select-input"></select>
+
+      <label class="field-label" for="modalRange">Hoeveelheid (slide)</label>
+      <div id="modalVolumeLabel" class="volume-display">250 ml</div>
+      <input id="modalRange" type="range" min="50" max="1000" step="10" value="250" />
       <div class="quick-ml">
         <button class="chip-btn" type="button" data-ml="150">150 ml</button>
         <button class="chip-btn" type="button" data-ml="200">200 ml</button>
         <button class="chip-btn" type="button" data-ml="250">250 ml</button>
         <button class="chip-btn" type="button" data-ml="330">330 ml</button>
         <button class="chip-btn" type="button" data-ml="500">500 ml</button>
+        <button class="chip-btn" type="button" data-ml="750">750 ml</button>
       </div>
 
-      <label class="field-label" for="editTime">Tijdstip (timing)</label>
-      <input id="editTime" class="text-input" type="time" />
+      <label class="field-label" for="modalTime">Tijdstip (uur)</label>
+      <input id="modalTime" class="text-input" type="time" />
 
       <div style="margin-top:18px;">
-        <button id="saveEditBtn" class="primary-btn" type="button">Opslaan</button>
-        <button id="deleteEditBtn" class="danger-btn" type="button">Verwijderen</button>
-        <button id="cancelEditBtn" class="secondary-btn" type="button">Annuleren</button>
+        <button id="saveModalBtn" class="primary-btn" type="button">Toevoegen</button>
+        <button id="deleteModalBtn" class="danger-btn hidden" type="button">Verwijderen</button>
+        <button id="cancelModalBtn" class="secondary-btn" type="button">Annuleren</button>
       </div>
     </div>
   </div>
@@ -537,6 +567,26 @@
 
   <script>
     (function () {
+      // Koppeling met jouw echte afbeeldingen uit @pastel_citroen_illustratie.
+      // Zet de bestanden in een map 'assets/' naast index.html (of pas het pad hier aan).
+      const ASSETS = {
+        status_watertekort: 'assets/ref_2cd509fa.jpg',
+        status_voldoende: 'assets/ref_e5e0ad80.jpg',
+        status_reserve: 'assets/ref_dd36523d.jpeg',
+        gender_man: 'assets/ref_4c384be7.jpg',
+        gender_vrouw: 'assets/ref_b5dee226.jpg',
+        gender_anders: 'assets/ref_93214168.jpg',
+        weight: 'assets/ref_48dcd99e.jpg',
+        goal_routine: 'assets/ref_fee0e1af.jpeg',
+        goal_energy: 'assets/ref_e0d87a3f.jpeg',
+        goal_sport: 'assets/ref_6496cf01.jpeg',
+        goal_headache: 'assets/ref_6114cec2.jpeg',
+        act_sedentary: 'assets/ref_51e36a0d.jpeg',
+        act_light: 'assets/ref_6315dfd3.jpeg',
+        act_active: 'assets/ref_cbae5edf.jpeg',
+        act_very_active: 'assets/ref_4c21bb66.jpeg'
+      };
+
       const DRINKS = [
         { id: 'water', name: 'Water', ml: 250, colorVar: '--c-water', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M6 3h12l-1.5 16.5a2 2 0 0 1-2 1.8H9.5a2 2 0 0 1-2-1.8L6 3zm2.1 2l.7 8h6.4l.7-8H8.1z"/></svg>' },
         { id: 'thee', name: 'Thee', ml: 200, colorVar: '--c-thee', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9zm12 1h2a2 2 0 1 1 0 4h-2v-4z"/></svg>' },
@@ -548,58 +598,46 @@
       ];
 
       const GENDERS = [
-        { id: 'man', title: 'Man', desc: 'Basisbehoefte: ~35 ml per kg', factor: 35, badge: 'Snorretje & hoofdband' },
-        { id: 'vrouw', title: 'Vrouw', desc: 'Basisbehoefte: ~31 ml per kg', factor: 31, badge: 'Groen strikje' },
-        { id: 'anders', title: 'Anders / Neutraal', desc: 'Basisbehoefte: ~33 ml per kg', factor: 33, badge: 'Ronde bril & sjaaltje' }
+        { id: 'man', title: 'Man', desc: 'Basisbehoefte: ~35 ml per kg', factor: 35, img: ASSETS.gender_man },
+        { id: 'vrouw', title: 'Vrouw', desc: 'Basisbehoefte: ~31 ml per kg', factor: 31, img: ASSETS.gender_vrouw },
+        { id: 'anders', title: 'Anders / Neutraal', desc: 'Basisbehoefte: ~33 ml per kg', factor: 33, img: ASSETS.gender_anders }
       ];
 
       const GOALS = [
-        { id: 'routine', title: 'Gezonder leven & routine', desc: 'Elke dag vlot op schema blijven', bonus: 0 },
-        { id: 'energy', title: 'Meer energie & focus', desc: 'Extra nadruk op regelmatig drinken overdag', bonus: 150 },
-        { id: 'sport', title: 'Sportprestatie & herstel', desc: 'Hoger hydratatiedoel rond inspanningen', bonus: 300 },
-        { id: 'headache', title: 'Minder hoofdpijn & beter slapen', desc: 'Op tijd drinken en rustig afbouwen', bonus: 100 }
+        { id: 'routine', title: 'Gezonder leven & routine', desc: 'Elke dag vlot op schema blijven', bonus: 0, img: ASSETS.goal_routine },
+        { id: 'energy', title: 'Meer energie & focus', desc: 'Extra nadruk op regelmatig drinken overdag', bonus: 150, img: ASSETS.goal_energy },
+        { id: 'sport', title: 'Sportprestatie & herstel', desc: 'Hoger hydratatiedoel rond inspanningen', bonus: 300, img: ASSETS.goal_sport },
+        { id: 'headache', title: 'Minder hoofdpijn & beter slapen', desc: 'Op tijd drinken en rustig afbouwen', bonus: 100, img: ASSETS.goal_headache }
       ];
 
       const ACTIVITIES = [
-        { id: 'sedentary', title: 'Zittend / Weinig actief', desc: 'WHO: vooral bureauwerk, weinig sport', bonus: 0 },
-        { id: 'light', title: 'Licht tot matig actief', desc: 'WHO: 150–300 min/week (wandelen, fietsen)', bonus: 350 },
-        { id: 'active', title: 'Actief / Sportief', desc: 'WHO: >300 min matig of 75–150 min intensief', bonus: 650 },
-        { id: 'very_active', title: 'Zeer sportief / Zwaar', desc: 'WHO: dagelijks trainen of zwaar fysiek werk', bonus: 1000 }
+        { id: 'sedentary', title: 'Zittend / Weinig actief', desc: 'WHO: vooral bureauwerk, weinig sport', bonus: 0, img: ASSETS.act_sedentary },
+        { id: 'light', title: 'Licht tot matig actief', desc: 'WHO: 150–300 min/week (wandelen, fietsen)', bonus: 350, img: ASSETS.act_light },
+        { id: 'active', title: 'Actief / Sportief', desc: 'WHO: >300 min matig of 75–150 min intensief', bonus: 650, img: ASSETS.act_active },
+        { id: 'very_active', title: 'Zeer sportief / Zwaar', desc: 'WHO: dagelijks trainen of zwaar fysiek werk', bonus: 1000, img: ASSETS.act_very_active }
       ];
 
-      function lemonSvg(variant) {
-        let extra = '';
-        if (variant === 'man') {
-          extra = '<path d="M47 64q4-4 8 0q4-4 8 0" stroke="#3A2C20" stroke-width="3" fill="none" stroke-linecap="round"/>';
-        } else if (variant === 'vrouw') {
-          extra = '<path d="M72 34c5-6 12-4 10 2-3 2-7 1-10-2z" fill="#76A843" stroke="#3A2C20" stroke-width="2"/>';
-        } else if (variant === 'anders') {
-          extra = '<circle cx="44" cy="54" r="9" fill="none" stroke="#3A2C20" stroke-width="2.5"/><circle cx="66" cy="54" r="9" fill="none" stroke="#3A2C20" stroke-width="2.5"/><line x1="53" y1="54" x2="57" y2="54" stroke="#3A2C20" stroke-width="2.5"/>';
-        } else if (variant === 'weight') {
-          extra = '<rect x="30" y="92" width="50" height="10" rx="5" fill="#B8DCD8" stroke="#3A2C20" stroke-width="2"/>';
-        }
-        return `<svg width="106" height="106" viewBox="0 0 110 110">
-          <path d="M55 17c8-10 22-8 24 0-10 4-18 4-24 0z" fill="#76A843" stroke="#3A2C20" stroke-width="2.5"/>
-          <ellipse cx="55" cy="57" rx="33" ry="36" fill="#F8D84E" stroke="#3A2C20" stroke-width="3"/>
-          <rect x="24" y="37" width="62" height="10" rx="5" fill="#76A843" stroke="#3A2C20" stroke-width="2"/>
-          <circle cx="44" cy="54" r="4" fill="#3A2C20"/>
-          <circle cx="66" cy="54" r="4" fill="#3A2C20"/>
-          <circle cx="35" cy="64" r="5" fill="#F58C76" opacity="0.65"/>
-          <circle cx="75" cy="64" r="5" fill="#F58C76" opacity="0.65"/>
-          <path d="M46 68q9 7 18 0" stroke="#3A2C20" stroke-width="3" fill="none" stroke-linecap="round"/>
-          ${extra}
-        </svg>`;
+      function mascotHtml(src, label, tall) {
+        return `
+          <div class="mascot-frame ${tall ? 'tall' : ''}">
+            <img class="mascot-img" src="${src}" alt="${label}"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+            <div class="mascot-fallback" style="display:none;">
+              ${label}<br><small style="opacity:0.75;">(${src})</small>
+            </div>
+          </div>`;
       }
 
       let profile = null;
       let logs = [];
       try {
-        profile = JSON.parse(localStorage.getItem('cm_profile_v2') || 'null');
-        logs = JSON.parse(localStorage.getItem('cm_logs_v2') || '[]');
+        profile = JSON.parse(localStorage.getItem('cm_profile_v3') || 'null');
+        logs = JSON.parse(localStorage.getItem('cm_logs_v3') || '[]');
       } catch (e) {}
 
       let draft = { genderIdx: 0, weight: 75, goalIdx: 0, actIdx: 1 };
       let step = 0;
+      let modalMode = 'add'; // 'add' | 'edit'
       let editingId = null;
       let touchStartX = 0;
 
@@ -608,12 +646,17 @@
         return Math.max(1500, base + GOALS[d.goalIdx].bonus + ACTIVITIES[d.actIdx].bonus);
       }
 
+      function nowHHMM() {
+        const d = new Date();
+        return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+      }
+
       // Thema
       function updateThemeBtn() {
         const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
         document.getElementById('themeBtn').textContent = isDark ? '☀️ Light' : '🌙 Sorrento';
       }
-      document.getElementById('themeBtn').addEventListener('click', function () {
+      document.getElementById('themeBtn').addEventListener('click', () => {
         const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
         document.documentElement.setAttribute('data-theme', next);
         try { localStorage.setItem('cm_theme', next); } catch (e) {}
@@ -655,7 +698,7 @@
           <div class="carousel-shell" id="swipeZone">
             <button type="button" class="arrow-btn" id="prevOptBtn">←</button>
             <div class="carousel-card">
-              ${lemonSvg(item.id)}
+              ${mascotHtml(item.img, item.title, true)}
               <h3>${item.title}</h3>
               <p>${item.desc}</p>
               ${showBonus ? `<span class="bonus-tag">+${item.bonus} ml / dag</span>` : ''}
@@ -674,16 +717,16 @@
           onboardingCard.insertBefore(preview, document.getElementById('nextStepBtn'));
         }
 
-        document.getElementById('prevOptBtn').addEventListener('click', function () {
+        document.getElementById('prevOptBtn').addEventListener('click', () => {
           draft[idxKey] = (draft[idxKey] - 1 + items.length) % items.length;
           renderStep();
         });
-        document.getElementById('nextOptBtn').addEventListener('click', function () {
+        document.getElementById('nextOptBtn').addEventListener('click', () => {
           draft[idxKey] = (draft[idxKey] + 1) % items.length;
           renderStep();
         });
         onboardingCard.querySelectorAll('[data-dot]').forEach(btn => {
-          btn.addEventListener('click', function () {
+          btn.addEventListener('click', () => {
             draft[idxKey] = Number(btn.getAttribute('data-dot'));
             renderStep();
           });
@@ -701,12 +744,12 @@
           }
         }, { passive: true });
 
-        document.getElementById('nextStepBtn').addEventListener('click', function () {
+        document.getElementById('nextStepBtn').addEventListener('click', () => {
           if (step < 3) { step++; renderStep(); }
           else finishOnboarding();
         });
         const prevBtn = document.getElementById('prevStepBtn');
-        if (prevBtn) prevBtn.addEventListener('click', function () { step--; renderStep(); });
+        if (prevBtn) prevBtn.addEventListener('click', () => { step--; renderStep(); });
       }
 
       function renderStep() {
@@ -719,7 +762,7 @@
         } else if (step === 1) {
           onboardingCard.innerHTML = `
             <h2 class="section-title">Stap 2 van 4 — Gewicht</h2>
-            <div style="text-align:center;">${lemonSvg('weight')}</div>
+            ${mascotHtml(ASSETS.weight, 'Profiel: Gewicht', true)}
             <div class="weight-control">
               <button type="button" class="circle-btn" id="wMinus">−</button>
               <div class="big-num" id="wVal">${draft.weight} kg</div>
@@ -758,71 +801,94 @@
           activity: ACTIVITIES[draft.actIdx].id,
           dailyGoal: calcGoal(draft)
         };
-        try { localStorage.setItem('cm_profile_v2', JSON.stringify(profile)); } catch (e) {}
+        try { localStorage.setItem('cm_profile_v3', JSON.stringify(profile)); } catch (e) {}
         onboardingEl.classList.add('hidden');
         renderApp();
       }
 
-      // Drankjes loggen & bewerken
-      function saveLogs() {
-        try { localStorage.setItem('cm_logs_v2', JSON.stringify(logs)); } catch (e) {}
+      // Drankjes-modal (zowel voor NIEUW toevoegen als voor AANPASSEN)
+      const modalEl = document.getElementById('drinkModal');
+      const modalTypeEl = document.getElementById('modalType');
+      const modalRangeEl = document.getElementById('modalRange');
+      const modalVolumeLabel = document.getElementById('modalVolumeLabel');
+      const modalTimeEl = document.getElementById('modalTime');
+      const saveModalBtn = document.getElementById('saveModalBtn');
+      const deleteModalBtn = document.getElementById('deleteModalBtn');
+
+      function populateTypeSelect(selectedId) {
+        modalTypeEl.innerHTML = DRINKS.map(d =>
+          `<option value="${d.id}" ${d.id === selectedId ? 'selected' : ''}>${d.name}</option>`
+        ).join('');
       }
 
-      function nowHHMM() {
-        const d = new Date();
-        return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+      function setModalVolume(val) {
+        const clamped = Math.min(1000, Math.max(50, Number(val) || 250));
+        modalRangeEl.value = clamped;
+        modalVolumeLabel.textContent = clamped + ' ml';
       }
 
-      function openEdit(id) {
+      function openAddModal(drinkId) {
+        const d = DRINKS.find(x => x.id === drinkId) || DRINKS[0];
+        modalMode = 'add';
+        editingId = null;
+        document.getElementById('modalTitle').textContent = d.name + ' toevoegen';
+        populateTypeSelect(d.id);
+        setModalVolume(d.ml);
+        modalTimeEl.value = nowHHMM();
+        saveModalBtn.textContent = 'Toevoegen';
+        deleteModalBtn.classList.add('hidden');
+        modalEl.classList.add('open');
+      }
+
+      function openEditModal(id) {
         const item = logs.find(l => l.id === id);
         if (!item) return;
+        modalMode = 'edit';
         editingId = id;
-        const sel = document.getElementById('editType');
-        sel.innerHTML = DRINKS.map(d => `<option value="${d.id}" ${d.id === item.type ? 'selected' : ''}>${d.name}</option>`).join('');
-        document.getElementById('editVolume').value = item.ml;
-        document.getElementById('editTime').value = item.time;
-        document.getElementById('editModal').classList.add('open');
+        document.getElementById('modalTitle').textContent = 'Drankje aanpassen';
+        populateTypeSelect(item.type);
+        setModalVolume(item.ml);
+        modalTimeEl.value = item.time;
+        saveModalBtn.textContent = 'Opslaan';
+        deleteModalBtn.classList.remove('hidden');
+        modalEl.classList.add('open');
       }
 
-      function closeEdit() {
+      function closeModal() {
+        modalEl.classList.remove('open');
         editingId = null;
-        document.getElementById('editModal').classList.remove('open');
       }
 
-      document.getElementById('volMinusBtn').addEventListener('click', () => {
-        const el = document.getElementById('editVolume');
-        el.value = Math.max(10, (Number(el.value) || 0) - 50);
-      });
-      document.getElementById('volPlusBtn').addEventListener('click', () => {
-        const el = document.getElementById('editVolume');
-        el.value = (Number(el.value) || 0) + 50;
-      });
+      modalRangeEl.addEventListener('input', () => setModalVolume(modalRangeEl.value));
       document.querySelectorAll('[data-ml]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          document.getElementById('editVolume').value = btn.getAttribute('data-ml');
-        });
+        btn.addEventListener('click', () => setModalVolume(btn.getAttribute('data-ml')));
       });
-      document.getElementById('saveEditBtn').addEventListener('click', () => {
-        const item = logs.find(l => l.id === editingId);
-        if (!item) return;
-        item.type = document.getElementById('editType').value;
-        item.ml = Math.max(10, Number(document.getElementById('editVolume').value) || item.ml);
-        item.time = document.getElementById('editTime').value || item.time;
+
+      saveModalBtn.addEventListener('click', () => {
+        const type = modalTypeEl.value;
+        const ml = Number(modalRangeEl.value);
+        const time = modalTimeEl.value || nowHHMM();
+        if (modalMode === 'add') {
+          logs.unshift({ id: Date.now() + Math.random(), type, ml, time });
+        } else {
+          const item = logs.find(l => l.id === editingId);
+          if (item) { item.type = type; item.ml = ml; item.time = time; }
+        }
         logs.sort((a, b) => b.time.localeCompare(a.time));
-        saveLogs();
-        closeEdit();
+        try { localStorage.setItem('cm_logs_v3', JSON.stringify(logs)); } catch (e) {}
+        closeModal();
         renderApp();
       });
-      document.getElementById('deleteEditBtn').addEventListener('click', () => {
+
+      deleteModalBtn.addEventListener('click', () => {
         logs = logs.filter(l => l.id !== editingId);
-        saveLogs();
-        closeEdit();
+        try { localStorage.setItem('cm_logs_v3', JSON.stringify(logs)); } catch (e) {}
+        closeModal();
         renderApp();
       });
-      document.getElementById('cancelEditBtn').addEventListener('click', closeEdit);
-      document.getElementById('editModal').addEventListener('click', e => {
-        if (e.target.id === 'editModal') closeEdit();
-      });
+
+      document.getElementById('cancelModalBtn').addEventListener('click', closeModal);
+      modalEl.addEventListener('click', e => { if (e.target === modalEl) closeModal(); });
 
       // Tabs
       document.getElementById('navHome').addEventListener('click', () => {
@@ -846,11 +912,23 @@
 
         const badge = document.getElementById('statusBadge');
         badge.className = 'status-badge';
-        if (pct < 40) { badge.textContent = 'WATERTEKORT'; badge.classList.add('warn'); }
-        else if (pct < 100) { badge.textContent = 'VOLDOENDE'; }
-        else { badge.textContent = 'RESERVE'; badge.classList.add('reserve'); }
+        let heroSrc = ASSETS.status_voldoende;
+        let heroLabel = 'Voldoende';
+        if (pct < 40) {
+          badge.textContent = 'WATERTEKORT';
+          badge.classList.add('warn');
+          heroSrc = ASSETS.status_watertekort;
+          heroLabel = 'Watertekort';
+        } else if (pct < 100) {
+          badge.textContent = 'VOLDOENDE';
+        } else {
+          badge.textContent = 'RESERVE';
+          badge.classList.add('reserve');
+          heroSrc = ASSETS.status_reserve;
+          heroLabel = 'Reserve';
+        }
 
-        document.getElementById('heroMascot').innerHTML = lemonSvg(profile ? profile.gender : 'man');
+        document.getElementById('heroMascot').innerHTML = mascotHtml(heroSrc, heroLabel, false);
         document.getElementById('batteryText').textContent = `${total.toLocaleString('nl-BE')} / ${goal.toLocaleString('nl-BE')} ml (${pct}%)`;
         document.getElementById('progressFill').style.width = pct + '%';
         const left = Math.max(0, goal - total);
@@ -858,28 +936,22 @@
           ? `Nog ${left.toLocaleString('nl-BE')} ml te gaan vandaag`
           : 'Dagdoel bereikt — lekker bezig!';
 
-        // Drink grid
+        // 2-koloms drankjes (opent de slider + uur modal)
         const grid = document.getElementById('drinkGrid');
         grid.innerHTML = DRINKS.map(d => `
           <button class="drink-btn" type="button" data-drink="${d.id}">
             <div class="drink-icon" style="color:var(${d.colorVar});">${d.icon}</div>
             <div class="drink-meta">
               <span class="drink-name">${d.name}</span>
-              <span class="drink-ml" style="color:var(${d.colorVar});">+${d.ml} ml</span>
+              <span class="drink-ml" style="color:var(${d.colorVar});">Kies ml & uur</span>
             </div>
           </button>
         `).join('');
         grid.querySelectorAll('[data-drink]').forEach(btn => {
-          btn.addEventListener('click', () => {
-            const d = DRINKS.find(x => x.id === btn.getAttribute('data-drink'));
-            if (!d) return;
-            logs.unshift({ id: Date.now() + Math.random(), type: d.id, ml: d.ml, time: nowHHMM() });
-            saveLogs();
-            renderApp();
-          });
+          btn.addEventListener('click', () => openAddModal(btn.getAttribute('data-drink')));
         });
 
-        // Log list
+        // Logboek
         const list = document.getElementById('logList');
         if (!logs.length) {
           list.innerHTML = '<p style="text-align:center; font-size:0.86rem; color:var(--text-muted); margin:6px 0;">Nog niets gelogd vandaag.</p>';
@@ -903,7 +975,7 @@
             `;
           }).join('');
           list.querySelectorAll('[data-log]').forEach(row => {
-            row.addEventListener('click', () => openEdit(Number(row.getAttribute('data-log'))));
+            row.addEventListener('click', () => openEditModal(Number(row.getAttribute('data-log'))));
           });
         }
 
