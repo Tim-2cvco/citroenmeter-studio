@@ -1,5 +1,40 @@
 <!DOCTYPE html>
 <html lang="nl">
+<style>
+  /* Automatische schermscheiding: op gsm of in geïnstalleerde app enkel de CitroenMeter-app tonen */
+  @media (max-width: 900px), (display-mode: standalone) {
+    /* Zorg dat de pagina niet horizontaal kan schuiven en volledig de breedte benut */
+    html, body {
+      margin: 0 !important;
+      padding: 0 !important;
+      overflow-x: hidden !important;
+      background: #FCF7F0 !important;
+    }
+
+    /* Verberg het linker Studio-paneel (eerste hoofdsectie in de split-screen layout) */
+    body > div > :first-child,
+    main > :first-child,
+    .studio-panel,
+    #studio-panel {
+      display: none !important;
+    }
+
+    /* Maak het rechter app-deel schermvullend zonder de telefoonrand */
+    body > div > :last-child,
+    main > :last-child,
+    .phone-preview,
+    .app-preview,
+    #app-preview {
+      width: 100% !important;
+      max-width: 100% !important;
+      min-height: 100vh !important;
+      margin: 0 !important;
+      border: none !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+    }
+  }
+</style>  
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
