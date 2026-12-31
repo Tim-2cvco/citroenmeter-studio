@@ -3,7 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#2B231C" />
   <title>CitroenMeter</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="status_voldoende.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
@@ -14,7 +17,7 @@
       --green: #76A843;
       --orange-red: #E85A3F;
 
-      /* Light mode (@pastel_citroen_illustratie) */
+      /* Light mode (Pastel) */
       --bg: #FDE7D2;
       --card: #FCF7F0;
       --card-elev: #FFFFFF;
@@ -119,7 +122,6 @@
     .status-badge.reserve { background: #C89B22; }
     .status-badge.over { background: #C64430; }
 
-    /* Mascotte-afbeelding (echte @pastel_citroen_illustratie kaarten) */
     .mascot-frame {
       width: 156px;
       height: 156px;
@@ -177,7 +179,6 @@
       margin: 0 0 12px;
     }
 
-    /* 2-koloms Snel loggen */
     .drink-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -211,7 +212,6 @@
     .drink-name { font-size: 0.94rem; font-weight: 800; line-height: 1.15; }
     .drink-ml { font-size: 0.78rem; font-weight: 700; margin-top: 2px; opacity: 0.9; }
 
-    /* Logboek */
     .log-list { display: flex; flex-direction: column; gap: 8px; }
     .log-item {
       display: flex;
@@ -236,7 +236,6 @@
       background: var(--card);
     }
 
-    /* Onboarding + Carrousel */
     .overlay {
       position: fixed;
       inset: 0;
@@ -379,7 +378,6 @@
       margin-top: 8px;
     }
 
-    /* Bottom sheet modal voor Toevoegen én Bewerken */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -470,7 +468,7 @@
 </head>
 <body>
 
-  <!-- ONBOARDING / ACTIVATIEPROFIEL -->
+  <!-- ACTIVATIEPROFIEL (4 STAPPEN) -->
   <div id="onboarding" class="overlay hidden">
     <div class="onboarding-wrap">
       <div style="text-align:center;">
@@ -529,7 +527,7 @@
     </main>
   </div>
 
-  <!-- MODAL: DRANKJE TOEVOEGEN OF AANPASSEN (MET SLIDER + UUR) -->
+  <!-- MODAL: DRANKJE TOEVOEGEN OF AANPASSEN -->
   <div id="drinkModal" class="modal-backdrop">
     <div class="modal-sheet">
       <h3 id="modalTitle" style="margin:0 0 6px;">Drankje toevoegen</h3>
@@ -568,10 +566,9 @@
 
   <script>
     (function () {
-      // Parameter voor waarschuwing bij te veel drinken binnen 60 minuten
       const MAX_ML_PER_HOUR = 1000;
 
-      // Korte bestandsnamen zonder 'assets/' — rechtstreeks in de hoofdmap naast index.html
+      // Alle afbeeldingen rechtstreeks in de hoofdmap naast index.html
       const ASSETS = {
         status_watertekort: 'status_tekort.jpg',
         status_voldoende: 'status_voldoende.jpg',
@@ -635,8 +632,8 @@
       let profile = null;
       let logs = [];
       try {
-        profile = JSON.parse(localStorage.getItem('cm_profile_v3') || 'null');
-        logs = JSON.parse(localStorage.getItem('cm_logs_v3') || '[]');
+        profile = JSON.parse(localStorage.getItem('cm_profile_v4') || 'null');
+        logs = JSON.parse(localStorage.getItem('cm_logs_v4') || '[]');
       } catch (e) {}
 
       let draft = { genderIdx: 0, weight: 75, goalIdx: 0, actIdx: 1 };
@@ -672,6 +669,8 @@
       function updateThemeBtn() {
         const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
         document.getElementById('themeBtn').textContent = isDark ? '☀️ Light' : '🌙 Sorrento';
+        const metaTheme = document.querySelector('meta[name="theme-color"]');
+        if (metaTheme) metaTheme.setAttribute('content', isDark ? '#2B231C' : '#FDE7D2');
       }
       document.getElementById('themeBtn').addEventListener('click', () => {
         const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
@@ -818,12 +817,12 @@
           activity: ACTIVITIES[draft.actIdx].id,
           dailyGoal: calcGoal(draft)
         };
-        try { localStorage.setItem('cm_profile_v3', JSON.stringify(profile)); } catch (e) {}
+        try { localStorage.setItem('cm_profile_v4', JSON.stringify(profile)); } catch (e) {}
         onboardingEl.classList.add('hidden');
         renderApp();
       }
 
-      // Drankjes-modal (zowel voor NIEUW toevoegen als voor AANPASSEN)
+      // Modal (Toevoegen & Bewerken)
       const modalEl = document.getElementById('drinkModal');
       const modalTypeEl = document.getElementById('modalType');
       const modalRangeEl = document.getElementById('modalRange');
@@ -892,14 +891,14 @@
           if (item) { item.type = type; item.ml = ml; item.time = time; }
         }
         logs.sort((a, b) => b.time.localeCompare(a.time));
-        try { localStorage.setItem('cm_logs_v3', JSON.stringify(logs)); } catch (e) {}
+        try { localStorage.setItem('cm_logs_v4', JSON.stringify(logs)); } catch (e) {}
         closeModal();
         renderApp();
       });
 
       deleteModalBtn.addEventListener('click', () => {
         logs = logs.filter(l => l.id !== editingId);
-        try { localStorage.setItem('cm_logs_v3', JSON.stringify(logs)); } catch (e) {}
+        try { localStorage.setItem('cm_logs_v4', JSON.stringify(logs)); } catch (e) {}
         closeModal();
         renderApp();
       });
@@ -962,7 +961,6 @@
           ? `Nog ${left.toLocaleString('nl-BE')} ml te gaan vandaag`
           : 'Dagdoel bereikt — lekker bezig!');
 
-        // 2-koloms drankjes (opent de slider + uur modal)
         const grid = document.getElementById('drinkGrid');
         grid.innerHTML = DRINKS.map(d => `
           <button class="drink-btn" type="button" data-drink="${d.id}">
@@ -977,7 +975,6 @@
           btn.addEventListener('click', () => openAddModal(btn.getAttribute('data-drink')));
         });
 
-        // Logboek
         const list = document.getElementById('logList');
         if (!logs.length) {
           list.innerHTML = '<p style="text-align:center; font-size:0.86rem; color:var(--text-muted); margin:6px 0;">Nog niets gelogd vandaag.</p>';
@@ -1005,7 +1002,6 @@
           });
         }
 
-        // Profiel
         if (profile) {
           const g = GOALS.find(x => x.id === profile.goal) || GOALS[0];
           const a = ACTIVITIES.find(x => x.id === profile.activity) || ACTIVITIES[0];
@@ -1022,6 +1018,13 @@
 
       if (!profile) openOnboarding(false);
       renderApp();
+
+      // PWA Service Worker registratie
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('sw.js').catch(() => {});
+        });
+      }
     })();
   </script>
 </body>
