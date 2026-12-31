@@ -216,6 +216,31 @@
       }
     }
   </style>
+  <style>
+  /* Automatische schermscheiding: op gsm of in geïnstalleerde app enkel het rechter <aside> (CitroenMeter) tonen */
+  @media (max-width: 900px), (display-mode: standalone) {
+    #root > div > main {
+      display: none !important;
+    }
+
+    #root > div > aside {
+      width: 100% !important;
+      min-height: 100dvh !important;
+      border: none !important;
+      padding: env(safe-area-inset-top, 16px) 0 0 0 !important;
+      background-color: #FCF7F0 !important;
+    }
+
+    #root > div > aside > div {
+      width: 100% !important;
+      max-width: 100% !important;
+      min-height: 100dvh !important;
+      border: none !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+    }
+  }
+</style>
 </head>
 <body class="pastel-grain min-h-screen lg:h-screen lg:overflow-hidden">
   <!-- Hoofdcontainer: 16:9 Split-Screen op desktop -->
