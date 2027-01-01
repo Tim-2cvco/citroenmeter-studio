@@ -2,51 +2,81 @@
 <html lang="nl" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#2B231C" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>CitroenMeter</title>
   <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#2B231C" id="metaThemeColor" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="CitroenMeter" />
   <link rel="apple-touch-icon" href="status_voldoende.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --font: 'Nunito', system-ui, -apple-system, sans-serif;
-      --lemon: #F8D84E;
-      --green: #76A843;
-      --orange-red: #E85A3F;
+      --font: 'Nunito', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 
-      /* Light mode (Pastel) */
+      /* Kernpalet uit @pastel_citroen_illustratie & @citroenmeter_light_dark */
+      --lemon: #F8D84E;
+      --lemon-deep: #E5BE25;
+      --green: #76A843;
+      --green-soft: rgba(118, 168, 67, 0.16);
+      --orange-red: #E85A3F;
+      --orange-soft: rgba(232, 90, 63, 0.16);
+      --amber: #D99B26;
+      --amber-soft: rgba(217, 155, 38, 0.18);
+      --danger: #C64430;
+      --danger-soft: rgba(198, 68, 48, 0.18);
+
+      /* Light mode: Pastel Perzik & Crème Kaartwit */
       --bg: #FDE7D2;
+      --bg-gradient: radial-gradient(circle at top right, #FFF3E5 0%, #FDE7D2 62%);
       --card: #FCF7F0;
       --card-elev: #FFFFFF;
+      --card-muted: #F5EBE0;
       --text: #3A2C20;
       --text-muted: #7C6A5B;
-      --border: rgba(58, 44, 32, 0.14);
-      --shadow: 0 6px 18px rgba(58, 44, 32, 0.08);
-      --nav-bg: rgba(252, 247, 240, 0.96);
+      --text-soft: #9B8979;
+      --border: rgba(58, 44, 32, 0.12);
+      --border-strong: rgba(58, 44, 32, 0.22);
+      --shadow: 0 8px 24px rgba(58, 44, 32, 0.08);
+      --shadow-sm: 0 3px 10px rgba(58, 44, 32, 0.06);
+      --nav-bg: rgba(252, 247, 240, 0.94);
 
+      /* Drankjeskleuren (Light mode) */
       --c-water: #4BAAD3;
       --c-thee: #76A843;
-      --c-koffie: #C48A5A;
+      --c-koffie: #B57A4B;
       --c-frisdrank: #E85A3F;
-      --c-wijn: #A66E8E;
-      --c-bier: #D9AD1E;
-      --c-cocktail: #E58247;
+      --c-wijn: #9E5E84;
+      --c-bier: #D4A118;
+      --c-cocktail: #E27A3F;
+
+      --radius-xl: 26px;
+      --radius-lg: 20px;
+      --radius-md: 15px;
+      --radius-sm: 11px;
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
     }
 
     html[data-theme="dark"] {
-      /* Dark mode (Sorrento Espresso) */
-      --bg: #231C16;
+      /* Dark mode: Sorrento Espresso (#2B231C) */
+      --bg: #211A14;
+      --bg-gradient: radial-gradient(circle at top right, #31271F 0%, #211A14 68%);
       --card: #2B231C;
-      --card-elev: #352B22;
+      --card-elev: #362C23;
+      --card-muted: #261E18;
       --text: #FCF7F0;
-      --text-muted: #BDAE9F;
-      --border: rgba(253, 231, 210, 0.15);
-      --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-      --nav-bg: rgba(35, 28, 22, 0.96);
+      --text-muted: #C2B2A2;
+      --text-soft: #978778;
+      --border: rgba(253, 231, 210, 0.13);
+      --border-strong: rgba(253, 231, 210, 0.24);
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.36);
+      --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.24);
+      --nav-bg: rgba(33, 26, 20, 0.94);
 
+      /* Drankjeskleuren (Dark mode pastel-glow) */
       --c-water: #89CFF0;
       --c-thee: #A6D07C;
       --c-koffie: #E0B289;
@@ -56,208 +86,598 @@
       --c-cocktail: #FBC092;
     }
 
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
 
-    body {
+    html, body {
       margin: 0;
+      padding: 0;
       font-family: var(--font);
       background: var(--bg);
+      background-image: var(--bg-gradient);
+      background-attachment: fixed;
       color: var(--text);
       min-height: 100vh;
-      padding-bottom: 84px;
-      transition: background 0.2s ease, color 0.2s ease;
+      overflow-x: hidden;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    body {
+      padding-bottom: calc(92px + var(--safe-bottom));
+    }
+
+    button, input, select {
+      font-family: var(--font);
+    }
+
+    .hidden {
+      display: none !important;
     }
 
     .app-shell {
-      max-width: 460px;
+      max-width: 480px;
       margin: 0 auto;
-      padding: 16px 14px 24px;
+      padding: 14px 14px 20px;
     }
 
+    /* TOPBAR */
     .topbar {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 12px;
       margin-bottom: 14px;
     }
-    .brand h1 { margin: 0; font-size: 1.45rem; font-weight: 800; }
-    .brand p { margin: 2px 0 0; font-size: 0.85rem; color: var(--text-muted); }
+
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      background: var(--lemon);
+      color: #3A2C20;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      box-shadow: var(--shadow-sm);
+      border: 1.5px solid rgba(58, 44, 32, 0.14);
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.38rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
 
     .theme-btn {
       background: var(--card);
       color: var(--text);
       border: 1.5px solid var(--border);
       border-radius: 999px;
-      padding: 8px 14px;
-      font-family: var(--font);
-      font-size: 0.82rem;
-      font-weight: 700;
+      padding: 8px 13px;
+      font-size: 0.8rem;
+      font-weight: 800;
       cursor: pointer;
-      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.12s ease;
     }
 
+    .theme-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* CARDS */
     .card {
       background: var(--card);
       border: 1.5px solid var(--border);
-      border-radius: 22px;
+      border-radius: var(--radius-xl);
       padding: 16px;
       margin-bottom: 14px;
       box-shadow: var(--shadow);
     }
 
-    .hero-card { text-align: center; }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: 0.78rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text);
+      margin: 0;
+    }
+
+    .section-hint {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    /* HERO STATUS CARD */
+    .hero-card {
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .status-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
 
     .status-badge {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       background: var(--green);
-      color: #fff;
-      font-size: 0.78rem;
-      font-weight: 800;
-      letter-spacing: 0.06em;
+      color: #FFFFFF;
+      font-size: 0.75rem;
+      font-weight: 900;
+      letter-spacing: 0.07em;
       padding: 5px 14px;
       border-radius: 999px;
-      margin-bottom: 10px;
+      text-transform: uppercase;
     }
-    .status-badge.warn { background: var(--orange-red); }
-    .status-badge.reserve { background: #C89B22; }
-    .status-badge.over { background: #C64430; }
 
+    .status-badge.warn {
+      background: var(--orange-red);
+    }
+
+    .status-badge.reserve {
+      background: var(--amber);
+    }
+
+    .status-badge.over {
+      background: var(--danger);
+      animation: pulseBadge 1.8s infinite;
+    }
+
+    @keyframes pulseBadge {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+
+    .hour-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--card-elev);
+      border: 1.5px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    .hour-pill.danger {
+      color: var(--danger);
+      border-color: rgba(198, 68, 48, 0.45);
+      background: var(--danger-soft);
+    }
+
+    /* MASCOT IMAGE FRAMES */
     .mascot-frame {
-      width: 156px;
-      height: 156px;
-      margin: 0 auto 10px;
-      border-radius: 24px;
+      width: 176px;
+      height: 176px;
+      margin: 0 auto 12px;
+      border-radius: 26px;
       overflow: hidden;
       background: #FCF7F0;
       border: 2px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
     }
+
     .mascot-frame.tall {
-      width: 170px;
-      height: 210px;
+      width: 186px;
+      height: 236px;
     }
+
     .mascot-img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
+
     .mascot-fallback {
-      padding: 12px;
-      font-size: 0.78rem;
+      padding: 14px;
+      font-size: 0.8rem;
       font-weight: 700;
       color: #7C6A5B;
       text-align: center;
-      line-height: 1.3;
+      line-height: 1.35;
     }
 
-    .battery-text { font-size: 1rem; font-weight: 800; margin: 4px 0 8px; }
+    .battery-stats {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin: 6px 0 8px;
+      padding: 0 2px;
+    }
+
+    .battery-main {
+      font-size: 1.25rem;
+      font-weight: 900;
+    }
+
+    .battery-pct {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--green);
+    }
+
     .progress-track {
       width: 100%;
-      height: 12px;
+      height: 14px;
       background: rgba(128, 128, 128, 0.22);
       border-radius: 999px;
       overflow: hidden;
+      position: relative;
     }
+
     .progress-fill {
       height: 100%;
       background: linear-gradient(90deg, var(--c-water), var(--green));
       border-radius: 999px;
       width: 0%;
-      transition: width 0.3s ease;
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .battery-sub { margin: 8px 0 0; font-size: 0.85rem; color: var(--text-muted); }
 
-    .section-title {
+    .progress-fill.warn {
+      background: linear-gradient(90deg, var(--orange-red), var(--amber));
+    }
+
+    .progress-fill.over {
+      background: linear-gradient(90deg, var(--amber), var(--danger));
+    }
+
+    .battery-sub {
+      margin: 9px 0 0;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .alert-banner {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      background: var(--danger-soft);
+      border: 1.5px solid rgba(198, 68, 48, 0.4);
+      color: var(--text);
       font-size: 0.82rem;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      margin: 0 0 12px;
+      font-weight: 700;
+      text-align: left;
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
     }
 
+    /* MINI METRICS STRIP */
+    .mini-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .mini-stat {
+      background: var(--card-elev);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 8px 6px;
+      text-align: center;
+    }
+
+    .mini-stat-label {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-soft);
+    }
+
+    .mini-stat-val {
+      display: block;
+      font-size: 0.92rem;
+      font-weight: 900;
+      margin-top: 2px;
+    }
+
+    /* 2-KOLOMS DRANKJES GRID */
     .drink-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 10px;
     }
+
     .drink-btn {
       display: flex;
       align-items: center;
       gap: 10px;
       background: var(--card-elev);
       border: 1.5px solid var(--border);
-      border-radius: 16px;
-      padding: 11px 12px;
+      border-radius: 17px;
+      padding: 12px 12px;
       cursor: pointer;
       text-align: left;
-      font-family: var(--font);
       color: var(--text);
+      transition: transform 0.12s ease, border-color 0.15s ease;
+      box-shadow: var(--shadow-sm);
     }
-    .drink-btn:active { transform: scale(0.96); }
+
+    .drink-btn:active {
+      transform: scale(0.96);
+    }
+
     .drink-icon {
-      width: 34px;
-      height: 34px;
+      width: 38px;
+      height: 38px;
       flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: center;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.07);
+      border-radius: 12px;
+      background: rgba(128, 128, 128, 0.11);
     }
-    .drink-meta { display: flex; flex-direction: column; }
-    .drink-name { font-size: 0.94rem; font-weight: 800; line-height: 1.15; }
-    .drink-ml { font-size: 0.78rem; font-weight: 700; margin-top: 2px; opacity: 0.9; }
 
-    .log-list { display: flex; flex-direction: column; gap: 8px; }
+    .drink-meta {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .drink-name {
+      font-size: 0.95rem;
+      font-weight: 800;
+      line-height: 1.15;
+    }
+
+    .drink-sub {
+      font-size: 0.74rem;
+      font-weight: 700;
+      margin-top: 2px;
+      opacity: 0.92;
+    }
+
+    /* LOG LIST */
+    .log-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
     .log-item {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
       background: var(--card-elev);
       border: 1.5px solid var(--border);
-      border-radius: 14px;
+      border-radius: 16px;
       padding: 10px 12px;
       cursor: pointer;
+      transition: transform 0.12s ease;
     }
-    .log-left { display: flex; align-items: center; gap: 10px; }
-    .log-info strong { display: block; font-size: 0.92rem; }
-    .log-info span { font-size: 0.78rem; color: var(--text-muted); }
-    .log-right { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 0.9rem; }
+
+    .log-item:active {
+      transform: scale(0.985);
+    }
+
+    .log-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .log-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: rgba(128, 128, 128, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .log-info strong {
+      display: block;
+      font-size: 0.93rem;
+      font-weight: 800;
+    }
+
+    .log-info span {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .log-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .log-ml {
+      font-size: 0.92rem;
+      font-weight: 900;
+    }
+
+    .log-hyd {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--text-soft);
+      text-align: right;
+    }
+
     .edit-pill {
-      font-size: 0.72rem;
-      padding: 4px 8px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 4px 9px;
       border-radius: 999px;
       border: 1px solid var(--border);
       color: var(--text-muted);
       background: var(--card);
     }
 
+    .empty-state {
+      text-align: center;
+      padding: 16px 8px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    /* CHART / STATISTIEKEN */
+    .bar-chart {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 8px;
+      align-items: end;
+      height: 150px;
+      padding: 10px 4px 4px;
+    }
+
+    .bar-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      height: 100%;
+      justify-content: flex-end;
+      gap: 6px;
+    }
+
+    .bar-track {
+      width: 100%;
+      max-width: 30px;
+      flex: 1;
+      background: rgba(128, 128, 128, 0.16);
+      border-radius: 999px;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      width: 100%;
+      border-radius: 999px;
+      background: linear-gradient(180deg, var(--lemon), var(--green));
+      min-height: 4px;
+      transition: height 0.3s ease;
+    }
+
+    .bar-fill.hit {
+      background: linear-gradient(180deg, #8FD158, var(--green));
+    }
+
+    .bar-label {
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: var(--text-muted);
+    }
+
+    .breakdown-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .breakdown-row:last-child {
+      border-bottom: none;
+    }
+
+    .breakdown-name {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      font-weight: 800;
+    }
+
+    .breakdown-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    /* ONBOARDING OVERLAY */
     .overlay {
       position: fixed;
       inset: 0;
       background: var(--bg);
-      z-index: 100;
+      background-image: var(--bg-gradient);
+      z-index: 120;
       overflow-y: auto;
-      padding: 20px 16px 32px;
+      padding: 18px 16px calc(32px + var(--safe-bottom));
     }
-    .onboarding-wrap { max-width: 440px; margin: 0 auto; }
+
+    .onboarding-wrap {
+      max-width: 440px;
+      margin: 0 auto;
+    }
+
     .step-dots {
       display: flex;
-      gap: 6px;
+      gap: 7px;
       justify-content: center;
-      margin: 12px 0 16px;
+      margin: 14px 0 16px;
     }
+
     .step-dot {
-      height: 6px;
-      width: 22px;
+      height: 7px;
+      width: 24px;
       border-radius: 999px;
-      background: var(--border);
+      background: var(--border-strong);
+      transition: all 0.2s ease;
     }
-    .step-dot.active { background: var(--lemon); width: 38px; }
+
+    .step-dot.active {
+      background: var(--lemon);
+      width: 42px;
+    }
 
     .carousel-shell {
       display: flex;
@@ -265,6 +685,7 @@
       gap: 10px;
       margin: 12px 0 10px;
     }
+
     .arrow-btn {
       width: 42px;
       height: 42px;
@@ -273,84 +694,153 @@
       border: 1.5px solid var(--border);
       background: var(--card-elev);
       color: var(--text);
-      font-size: 1.25rem;
-      font-weight: 800;
+      font-size: 1.2rem;
+      font-weight: 900;
       cursor: pointer;
+      box-shadow: var(--shadow-sm);
     }
+
+    .arrow-btn:active {
+      transform: scale(0.93);
+    }
+
     .carousel-card {
       flex: 1;
       background: var(--card-elev);
       border: 2px solid var(--green);
-      border-radius: 22px;
+      border-radius: 24px;
       padding: 16px 12px;
       text-align: center;
       display: flex;
       flex-direction: column;
       align-items: center;
       user-select: none;
+      touch-action: pan-y;
     }
-    .carousel-card h3 { margin: 8px 0 4px; font-size: 1.05rem; font-weight: 800; }
-    .carousel-card p { margin: 0; font-size: 0.82rem; color: var(--text-muted); line-height: 1.35; }
+
+    .carousel-card h3 {
+      margin: 8px 0 4px;
+      font-size: 1.06rem;
+      font-weight: 900;
+    }
+
+    .carousel-card p {
+      margin: 0;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
     .bonus-tag {
       display: inline-block;
       margin-top: 8px;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 800;
-      padding: 3px 10px;
+      padding: 4px 10px;
       border-radius: 999px;
-      background: rgba(118, 168, 67, 0.18);
+      background: var(--green-soft);
       color: var(--green);
     }
+
     .mini-dots {
       display: flex;
       justify-content: center;
-      gap: 6px;
+      gap: 7px;
       margin-bottom: 14px;
     }
+
     .mini-dot {
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: var(--border);
+      background: var(--border-strong);
       border: none;
       padding: 0;
       cursor: pointer;
     }
-    .mini-dot.active { background: var(--green); transform: scale(1.25); }
+
+    .mini-dot.active {
+      background: var(--green);
+      transform: scale(1.28);
+    }
 
     .weight-control {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 16px;
+      gap: 18px;
       margin: 12px 0;
     }
+
     .circle-btn {
-      width: 44px;
-      height: 44px;
+      width: 46px;
+      height: 46px;
       border-radius: 50%;
       border: 1.5px solid var(--border);
       background: var(--card-elev);
       color: var(--text);
-      font-size: 1.4rem;
-      font-weight: 800;
+      font-size: 1.5rem;
+      font-weight: 900;
       cursor: pointer;
+      box-shadow: var(--shadow-sm);
     }
-    .big-num { font-size: 2rem; font-weight: 800; min-width: 96px; text-align: center; }
-    input[type="range"] { width: 100%; accent-color: var(--green); margin: 8px 0 10px; }
 
+    .big-num {
+      font-size: 2.1rem;
+      font-weight: 900;
+      min-width: 110px;
+      text-align: center;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--green);
+      margin: 8px 0 10px;
+      height: 6px;
+    }
+
+    .goal-preview-box {
+      text-align: center;
+      margin: 6px 0 14px;
+      padding: 12px;
+      border-radius: 16px;
+      background: var(--card-elev);
+      border: 1.5px solid var(--border);
+    }
+
+    .goal-preview-box span {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .goal-preview-box strong {
+      display: block;
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: var(--green);
+      margin-top: 2px;
+    }
+
+    /* BUTTONS */
     .primary-btn {
       width: 100%;
       background: var(--green);
-      color: #fff;
+      color: #FFFFFF;
       border: none;
       border-radius: 16px;
       padding: 13px 16px;
-      font-family: var(--font);
       font-size: 1rem;
       font-weight: 800;
       cursor: pointer;
+      box-shadow: var(--shadow-sm);
     }
+
+    .primary-btn:active {
+      transform: scale(0.985);
+    }
+
     .secondary-btn {
       width: 100%;
       background: transparent;
@@ -358,122 +848,243 @@
       border: 1.5px solid var(--border);
       border-radius: 16px;
       padding: 11px 16px;
-      font-family: var(--font);
-      font-size: 0.92rem;
-      font-weight: 700;
-      cursor: pointer;
-      margin-top: 8px;
-    }
-    .danger-btn {
-      width: 100%;
-      background: rgba(232, 90, 63, 0.15);
-      color: var(--orange-red);
-      border: 1.5px solid rgba(232, 90, 63, 0.35);
-      border-radius: 16px;
-      padding: 11px 16px;
-      font-family: var(--font);
       font-size: 0.92rem;
       font-weight: 800;
       cursor: pointer;
       margin-top: 8px;
     }
 
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.6);
-      z-index: 200;
-      display: none;
-      align-items: flex-end;
-      justify-content: center;
-    }
-    .modal-backdrop.open { display: flex; }
-    .modal-sheet {
+    .danger-btn {
       width: 100%;
-      max-width: 460px;
-      background: var(--card);
-      border-top-left-radius: 26px;
-      border-top-right-radius: 26px;
-      padding: 18px 18px 26px;
-      border-top: 1.5px solid var(--border);
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1.5px solid rgba(198, 68, 48, 0.35);
+      border-radius: 16px;
+      padding: 11px 16px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 8px;
     }
+
+    /* FORMS & SETTINGS */
     .field-label {
       display: block;
-      font-size: 0.8rem;
-      font-weight: 800;
+      font-size: 0.76rem;
+      font-weight: 900;
       color: var(--text-muted);
       margin: 12px 0 6px;
       text-transform: uppercase;
+      letter-spacing: 0.05em;
     }
+
     .text-input, .select-input {
       width: 100%;
       background: var(--card-elev);
       color: var(--text);
       border: 1.5px solid var(--border);
       border-radius: 14px;
-      padding: 10px 12px;
-      font-family: var(--font);
+      padding: 11px 12px;
       font-size: 0.98rem;
       font-weight: 700;
     }
+
+    .profile-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.92rem;
+    }
+
+    .profile-row:last-child {
+      border-bottom: none;
+    }
+
+    .profile-row span {
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .profile-row strong {
+      font-weight: 800;
+      text-align: right;
+    }
+
+    /* MODAL BOTTOM SHEET */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.62);
+      z-index: 200;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      backdrop-filter: blur(2px);
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 480px;
+      background: var(--card);
+      border-top-left-radius: 28px;
+      border-top-right-radius: 28px;
+      padding: 18px 18px calc(24px + var(--safe-bottom));
+      border-top: 1.5px solid var(--border);
+      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.3);
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+
+    .sheet-handle {
+      width: 42px;
+      height: 5px;
+      border-radius: 999px;
+      background: var(--border-strong);
+      margin: 0 auto 12px;
+    }
+
     .volume-display {
       text-align: center;
-      font-size: 1.9rem;
-      font-weight: 800;
+      font-size: 2rem;
+      font-weight: 900;
       color: var(--green);
       margin: 4px 0 0;
     }
-    .quick-ml { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; justify-content: center; }
+
+    .hydration-note {
+      text-align: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin: 2px 0 6px;
+    }
+
+    .quick-ml {
+      display: flex;
+      gap: 6px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
     .chip-btn {
       background: var(--card-elev);
       color: var(--text);
       border: 1.5px solid var(--border);
       border-radius: 999px;
       padding: 6px 12px;
-      font-family: var(--font);
       font-size: 0.8rem;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
     }
 
+    .chip-btn.active {
+      background: var(--green-soft);
+      border-color: var(--green);
+      color: var(--green);
+    }
+
+    .time-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .now-btn {
+      background: var(--card-elev);
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 14px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* TOAST */
+    .toast {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-80px);
+      background: var(--card-elev);
+      color: var(--text);
+      border: 1.5px solid var(--green);
+      border-radius: 999px;
+      padding: 9px 18px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      z-index: 300;
+      box-shadow: var(--shadow);
+      transition: transform 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .toast.warn {
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    /* BOTTOM NAV */
     .bottom-nav {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
       background: var(--nav-bg);
-      border-top: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+      border-top: 1.5px solid var(--border);
       display: flex;
       justify-content: space-around;
-      padding: 8px 6px 12px;
-      z-index: 50;
+      padding: 8px 6px calc(10px + var(--safe-bottom));
+      z-index: 80;
     }
+
     .nav-btn {
       background: none;
       border: none;
       color: var(--text-muted);
-      font-family: var(--font);
-      font-size: 0.74rem;
-      font-weight: 700;
+      font-size: 0.72rem;
+      font-weight: 800;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 3px;
       cursor: pointer;
+      padding: 4px 12px;
+      border-radius: 12px;
     }
-    .nav-btn.active { color: var(--lemon); }
-    html[data-theme="light"] .nav-btn.active { color: var(--green); }
-    .hidden { display: none !important; }
+
+    .nav-btn.active {
+      color: var(--lemon);
+    }
+
+    html[data-theme="light"] .nav-btn.active {
+      color: var(--green);
+    }
   </style>
 </head>
 <body>
 
-  <!-- ACTIVATIEPROFIEL (4 STAPPEN) -->
+  <div id="toast" class="toast"></div>
+
+  <!-- ONBOARDING / 4-STAPPEN ACTIVATIEPROFIEL -->
   <div id="onboarding" class="overlay hidden">
     <div class="onboarding-wrap">
       <div style="text-align:center;">
-        <h1 style="margin:0; font-size:1.55rem; font-weight:800;">Welkom bij CitroenMeter</h1>
-        <p style="margin:4px 0 0; font-size:0.88rem; color:var(--text-muted);">Swipe of gebruik de pijltjes om je profiel in te stellen.</p>
+        <h1 style="margin:0; font-size:1.58rem; font-weight:900;">Welkom bij CitroenMeter</h1>
+        <p style="margin:4px 0 0; font-size:0.86rem; font-weight:600; color:var(--text-muted);">Swipe of gebruik de pijltjes om je profiel in te stellen.</p>
       </div>
       <div id="stepDots" class="step-dots"></div>
       <div id="onboardingCard" class="card"></div>
@@ -483,62 +1094,168 @@
   <!-- HOOFDAPP -->
   <div class="app-shell">
     <header class="topbar">
-      <div class="brand">
-        <h1>CitroenMeter</h1>
-        <p>Jouw dagelijkse waterbatterij</p>
+      <div class="brand-wrap">
+        <div class="brand-badge">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2.5C9.5 6.4 5.5 10.6 5.5 14.5a6.5 6.5 0 0 0 13 0c0-3.9-4-8.1-6.5-12z"/>
+          </svg>
+        </div>
+        <div class="brand">
+          <h1>CitroenMeter</h1>
+          <p id="todayDateLabel">Jouw dagelijkse waterbatterij</p>
+        </div>
       </div>
       <button id="themeBtn" class="theme-btn" type="button">Light</button>
     </header>
 
+    <!-- TAB: HOME -->
     <main id="tab-home">
       <section class="card hero-card">
-        <div id="statusBadge" class="status-badge">VOLDOENDE</div>
+        <div class="status-row">
+          <div id="statusBadge" class="status-badge">VOLDOENDE</div>
+          <div id="hourPill" class="hour-pill">Laatste uur: 0 ml</div>
+        </div>
+
         <div id="heroMascot"></div>
-        <div id="batteryText" class="battery-text">0 / 2.500 ml (0%)</div>
-        <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
+
+        <div class="battery-stats">
+          <div id="batteryMain" class="battery-main">0 / 2.500 ml</div>
+          <div id="batteryPct" class="battery-pct">0%</div>
+        </div>
+
+        <div class="progress-track">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+
         <p id="batterySub" class="battery-sub">Nog 2.500 ml te gaan vandaag</p>
+
+        <div id="overAlert" class="alert-banner hidden">
+          <span>⚠️</span>
+          <div id="overAlertText"></div>
+        </div>
+
+        <div class="mini-stats">
+          <div class="mini-stat">
+            <span class="mini-stat-label">Bruto gedronken</span>
+            <span id="statGross" class="mini-stat-val">0 ml</span>
+          </div>
+          <div class="mini-stat">
+            <span class="mini-stat-label">Netto hydratatie</span>
+            <span id="statNet" class="mini-stat-val">0 ml</span>
+          </div>
+          <div class="mini-stat">
+            <span class="mini-stat-label">Logjes vandaag</span>
+            <span id="statCount" class="mini-stat-val">0</span>
+          </div>
+        </div>
       </section>
 
       <section class="card">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-          <h2 class="section-title" style="margin:0;">Snel loggen</h2>
-          <span style="font-size:0.74rem; color:var(--text-muted);">Kies drank → slide ml & uur</span>
+        <div class="card-header">
+          <h2 class="section-title">Snel loggen</h2>
+          <span class="section-hint">Kies drank → slide ml &amp; uur</span>
         </div>
         <div id="drinkGrid" class="drink-grid"></div>
       </section>
 
       <section class="card">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-          <h2 class="section-title" style="margin:0;">Vandaag gelogd</h2>
-          <span style="font-size:0.74rem; color:var(--text-muted);">Tik om aan te passen</span>
+        <div class="card-header">
+          <h2 class="section-title">Vandaag gelogd</h2>
+          <span class="section-hint">Tik om aan te passen</span>
         </div>
         <div id="logList" class="log-list"></div>
       </section>
     </main>
 
+    <!-- TAB: STATISTIEKEN -->
+    <main id="tab-stats" class="hidden">
+      <section class="card">
+        <div class="card-header">
+          <h2 class="section-title">Afgelopen 7 dagen</h2>
+          <span id="statsGoalLabel" class="section-hint">Doel: 2.500 ml</span>
+        </div>
+        <div id="weekChart" class="bar-chart"></div>
+        <div class="mini-stats">
+          <div class="mini-stat">
+            <span class="mini-stat-label">Gemiddelde/dag</span>
+            <span id="statAvg" class="mini-stat-val">0 ml</span>
+          </div>
+          <div class="mini-stat">
+            <span class="mini-stat-label">Doel gehaald</span>
+            <span id="statDaysHit" class="mini-stat-val">0 / 7</span>
+          </div>
+          <div class="mini-stat">
+            <span class="mini-stat-label">Beste dag</span>
+            <span id="statBest" class="mini-stat-val">0 ml</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <h2 class="section-title">Verdeling vandaag</h2>
+          <span class="section-hint">Per soort drank</span>
+        </div>
+        <div id="drinkBreakdown"></div>
+      </section>
+    </main>
+
+    <!-- TAB: PROFIEL & INSTELLINGEN -->
     <main id="tab-profile" class="hidden">
       <section class="card">
-        <h2 class="section-title">Jouw activatieprofiel</h2>
-        <div id="profileSummary" style="line-height:1.7; font-size:0.95rem;"></div>
-        <button id="reopenOnboardingBtn" class="primary-btn" style="margin-top:16px;" type="button">
+        <div class="card-header">
+          <h2 class="section-title">Jouw activatieprofiel</h2>
+          <span class="section-hint">WHO-berekening</span>
+        </div>
+        <div id="profileSummary"></div>
+        <button id="reopenOnboardingBtn" class="primary-btn" style="margin-top:14px;" type="button">
           Profiel opnieuw doorlopen
         </button>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <h2 class="section-title">Waarschuwing &amp; parameters</h2>
+          <span class="section-hint">Zelf aanpasbaar</span>
+        </div>
+
+        <label class="field-label" for="maxPerHourInput">Max. ml per uur (overbelast-waarschuwing)</label>
+        <input id="maxPerHourInput" class="text-input" type="number" min="400" max="2500" step="50" />
+
+        <label class="field-label" for="customGoalInput">Handmatig dagdoel (ml) — 0 = automatisch</label>
+        <input id="customGoalInput" class="text-input" type="number" min="0" max="6000" step="50" />
+
+        <button id="saveSettingsBtn" class="primary-btn" style="margin-top:14px;" type="button">
+          Instellingen opslaan
+        </button>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <h2 class="section-title">Gegevensbeheer</h2>
+          <span class="section-hint">Lokaal opgeslagen</span>
+        </div>
+        <button id="exportJsonBtn" class="secondary-btn" type="button">Exporteer logboek (JSON)</button>
+        <button id="clearTodayBtn" class="danger-btn" type="button">Logjes van vandaag wissen</button>
       </section>
     </main>
   </div>
 
-  <!-- MODAL: DRANKJE TOEVOEGEN OF AANPASSEN -->
+  <!-- MODAL: DRANKJE TOEVOEGEN OF AANPASSEN (SLIDER + UUR) -->
   <div id="drinkModal" class="modal-backdrop">
     <div class="modal-sheet">
-      <h3 id="modalTitle" style="margin:0 0 6px;">Drankje toevoegen</h3>
+      <div class="sheet-handle"></div>
+      <h3 id="modalTitle" style="margin:0 0 4px; font-size:1.18rem; font-weight:900;">Drankje toevoegen</h3>
 
       <label class="field-label" for="modalType">Soort drank</label>
       <select id="modalType" class="select-input"></select>
 
-      <label class="field-label" for="modalRange">Hoeveelheid (slide)</label>
+      <label class="field-label" for="modalRange">Hoeveelheid (slide naar de juiste ml)</label>
       <div id="modalVolumeLabel" class="volume-display">250 ml</div>
+      <div id="modalHydrationNote" class="hydration-note">Netto hydratatie: +250 ml (100%)</div>
       <input id="modalRange" type="range" min="50" max="1000" step="10" value="250" />
-      <div class="quick-ml">
+
+      <div class="quick-ml" id="quickMlChips">
         <button class="chip-btn" type="button" data-ml="150">150 ml</button>
         <button class="chip-btn" type="button" data-ml="200">200 ml</button>
         <button class="chip-btn" type="button" data-ml="250">250 ml</button>
@@ -547,8 +1264,11 @@
         <button class="chip-btn" type="button" data-ml="750">750 ml</button>
       </div>
 
-      <label class="field-label" for="modalTime">Tijdstip (uur)</label>
-      <input id="modalTime" class="text-input" type="time" />
+      <label class="field-label" for="modalTime">Tijdstip (uur aanpassen)</label>
+      <div class="time-row">
+        <input id="modalTime" class="text-input" type="time" />
+        <button id="setNowBtn" class="now-btn" type="button">Nu</button>
+      </div>
 
       <div style="margin-top:18px;">
         <button id="saveModalBtn" class="primary-btn" type="button">Toevoegen</button>
@@ -560,15 +1280,31 @@
 
   <!-- BOTTOM NAV -->
   <nav class="bottom-nav">
-    <button id="navHome" class="nav-btn active" type="button">Home</button>
-    <button id="navProfile" class="nav-btn" type="button">Profiel</button>
+    <button id="navHome" class="nav-btn active" type="button">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 3l9 8h-3v9h-5v-6h-2v6H6v-9H3l9-8z"/>
+      </svg>
+      <span>Home</span>
+    </button>
+    <button id="navStats" class="nav-btn" type="button">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M5 19h3V10H5v9zm5.5 0h3V5h-3v14zM16 19h3v-6h-3v6z"/>
+      </svg>
+      <span>Overzicht</span>
+    </button>
+    <button id="navProfile" class="nav-btn" type="button">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zm0 2c-4.4 0-8 2.2-8 5v2h16v-2c0-2.8-3.6-5-8-5z"/>
+      </svg>
+      <span>Profiel</span>
+    </button>
   </nav>
 
   <script>
     (function () {
-      const MAX_ML_PER_HOUR = 1000;
+      'use strict';
 
-      // Alle afbeeldingen rechtstreeks in de hoofdmap naast index.html
+      // Alle afbeeldingsnamen in de hoofdmap naast index.html
       const ASSETS = {
         status_watertekort: 'status_tekort.jpg',
         status_voldoende: 'status_voldoende.jpg',
@@ -589,19 +1325,40 @@
       };
 
       const DRINKS = [
-        { id: 'water', name: 'Water', ml: 250, colorVar: '--c-water', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M6 3h12l-1.5 16.5a2 2 0 0 1-2 1.8H9.5a2 2 0 0 1-2-1.8L6 3zm2.1 2l.7 8h6.4l.7-8H8.1z"/></svg>' },
-        { id: 'thee', name: 'Thee', ml: 200, colorVar: '--c-thee', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9zm12 1h2a2 2 0 1 1 0 4h-2v-4z"/></svg>' },
-        { id: 'koffie', name: 'Koffie', ml: 150, colorVar: '--c-koffie', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M4 8h12v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8zm12 1.5h2a2 2 0 1 1 0 4h-2v-4zM3 19h14v2H3v-2z"/></svg>' },
-        { id: 'frisdrank', name: 'Frisdrank', ml: 330, colorVar: '--c-frisdrank', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2l2 1-1.2 4H18l-1.5 13a1.5 1.5 0 0 1-1.5 1.3H9a1.5 1.5 0 0 1-1.5-1.3L6 7h5.7L13 2z"/></svg>' },
-        { id: 'wijn', name: 'Wijn', ml: 150, colorVar: '--c-wijn', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M7 3h10v5a5 5 0 0 1-4 4.9V19h3v2H8v-2h3v-6.1A5 5 0 0 1 7 8V3z"/></svg>' },
-        { id: 'bier', name: 'Bier', ml: 330, colorVar: '--c-bier', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h10v13a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V6zm10 3h2a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2V9z"/></svg>' },
-        { id: 'cocktail', name: 'Cocktail', ml: 200, colorVar: '--c-cocktail', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M3 4h18l-8 9v6h4v2H7v-2h4v-6L3 4z"/></svg>' }
+        {
+          id: 'water', name: 'Water', ml: 250, factor: 1.0, colorVar: '--c-water',
+          icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M6 3h12l-1.5 16.5a2 2 0 0 1-2 1.8H9.5a2 2 0 0 1-2-1.8L6 3zm2.1 2l.7 8h6.4l.7-8H8.1z"/></svg>'
+        },
+        {
+          id: 'thee', name: 'Thee', ml: 200, factor: 0.95, colorVar: '--c-thee',
+          icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9zm12 1h2a2 2 0 1 1 0 4h-2v-4z"/></svg>'
+        },
+        {
+          id: 'koffie', name: 'Koffie', ml: 150, factor: 0.85, colorVar: '--c-koffie',
+          icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M4 8h12v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8zm12 1.5h2a2 2 0 1 1 0 4h-2v-4zM3 19h14v2H3v-2z"/></svg>'
+        },
+        {
+          id: 'frisdrank', name: 'Frisdrank', ml: 330, factor: 0.8, colorVar: '--c-frisdrank',
+          icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2l2 1-1.2 4H18l-1.5 13a1.5 1.5 0 0 1-1.5 1.3H9a1.5 1.5 0 0 1-1.5-1.3L6 7h5.7L13 2z"/></svg>'
+        },
+        {
+          id: 'wijn', name: 'Wijn', ml: 150, factor: -0.5, colorVar: '--c-wijn',
+          icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M7 3h10v5a5 5 0 0 1-4 4.9V19h3v2H8v-2h3v-6.1A5 5 0 0 1 7 8V3z"/></svg>'
+        },
+        {
+          id: 'bier', name: 'Bier', ml: 330, factor: 0.5, colorVar: '--c-bier',
+          icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h10v13a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V6zm10 3h2a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2V9z"/></svg>'
+        },
+        {
+          id: 'cocktail', name: 'Cocktail', ml: 200, factor: -0.3, colorVar: '--c-cocktail',
+          icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M3 4h18l-8 9v6h4v2H7v-2h4v-6L3 4z"/></svg>'
+        }
       ];
 
       const GENDERS = [
-        { id: 'man', title: 'Man', desc: 'Basisbehoefte: ~35 ml per kg', factor: 35, img: ASSETS.gender_man },
-        { id: 'vrouw', title: 'Vrouw', desc: 'Basisbehoefte: ~31 ml per kg', factor: 31, img: ASSETS.gender_vrouw },
-        { id: 'anders', title: 'Anders / Neutraal', desc: 'Basisbehoefte: ~33 ml per kg', factor: 33, img: ASSETS.gender_anders }
+        { id: 'man', title: 'Man', desc: 'Basisbehoefte: ~35 ml per kg lichaamsgewicht', factor: 35, img: ASSETS.gender_man },
+        { id: 'vrouw', title: 'Vrouw', desc: 'Basisbehoefte: ~31 ml per kg lichaamsgewicht', factor: 31, img: ASSETS.gender_vrouw },
+        { id: 'anders', title: 'Anders / Neutraal', desc: 'Basisbehoefte: ~33 ml per kg lichaamsgewicht', factor: 33, img: ASSETS.gender_anders }
       ];
 
       const GOALS = [
@@ -612,39 +1369,39 @@
       ];
 
       const ACTIVITIES = [
-        { id: 'sedentary', title: 'Zittend / Weinig actief', desc: 'WHO: vooral bureauwerk, weinig sport', bonus: 0, img: ASSETS.act_sedentary },
+        { id: 'sedentary', title: 'Zittend / Weinig actief', desc: 'WHO: vooral bureauwerk, weinig beweging', bonus: 0, img: ASSETS.act_sedentary },
         { id: 'light', title: 'Licht tot matig actief', desc: 'WHO: 150–300 min/week (wandelen, fietsen)', bonus: 350, img: ASSETS.act_light },
         { id: 'active', title: 'Actief / Sportief', desc: 'WHO: >300 min matig of 75–150 min intensief', bonus: 650, img: ASSETS.act_active },
         { id: 'very_active', title: 'Zeer sportief / Zwaar', desc: 'WHO: dagelijks trainen of zwaar fysiek werk', bonus: 1000, img: ASSETS.act_very_active }
       ];
 
-      function mascotHtml(src, label, tall) {
-        return `
-          <div class="mascot-frame ${tall ? 'tall' : ''}">
-            <img class="mascot-img" src="${src}" alt="${label}"
-              onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-            <div class="mascot-fallback" style="display:none;">
-              ${label}<br><small style="opacity:0.75;">(${src})</small>
-            </div>
-          </div>`;
+      const STORE_PROFILE = 'citroenmeter_profile_v4';
+      const STORE_LOGS = 'citroenmeter_logs_v4';
+      const STORE_SETTINGS = 'citroenmeter_settings_v4';
+      const STORE_THEME = 'citroenmeter_theme_v4';
+
+      function loadJSON(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (e) {
+          return fallback;
+        }
       }
 
-      let profile = null;
-      let logs = [];
-      try {
-        profile = JSON.parse(localStorage.getItem('cm_profile_v4') || 'null');
-        logs = JSON.parse(localStorage.getItem('cm_logs_v4') || '[]');
-      } catch (e) {}
+      function saveJSON(key, val) {
+        try {
+          localStorage.setItem(key, JSON.stringify(val));
+        } catch (e) {}
+      }
 
-      let draft = { genderIdx: 0, weight: 75, goalIdx: 0, actIdx: 1 };
-      let step = 0;
-      let modalMode = 'add';
-      let editingId = null;
-      let touchStartX = 0;
+      function todayKey() {
+        const d = new Date();
+        return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      }
 
-      function calcGoal(d) {
-        const base = Math.round((d.weight * GENDERS[d.genderIdx].factor) / 50) * 50;
-        return Math.max(1500, base + GOALS[d.goalIdx].bonus + ACTIVITIES[d.actIdx].bonus);
+      function formatDateNL(dateObj) {
+        return dateObj.toLocaleDateString('nl-BE', { weekday: 'long', day: 'numeric', month: 'long' });
       }
 
       function nowHHMM() {
@@ -652,39 +1409,108 @@
         return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
       }
 
+      let profile = loadJSON(STORE_PROFILE, null);
+      let allLogs = loadJSON(STORE_LOGS, []);
+      let settings = Object.assign({ maxMlPerHour: 1000, customGoal: 0 }, loadJSON(STORE_SETTINGS, {}));
+
+      // Migratie van eventuele oude logs zonder dateKey
+      if (allLogs.length && !allLogs[0].date) {
+        const tk = todayKey();
+        allLogs = allLogs.map(l => Object.assign({ date: tk }, l));
+      }
+
+      let draft = { genderIdx: 0, weight: 75, goalIdx: 0, actIdx: 1 };
+      let step = 0;
+      let modalMode = 'add';
+      let editingId = null;
+      let touchStartX = 0;
+      let toastTimer = null;
+
+      function showToast(msg, isWarn) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.className = 'toast show' + (isWarn ? ' warn' : '');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => { el.className = 'toast'; }, 2600);
+      }
+
+      function getDrink(id) {
+        return DRINKS.find(d => d.id === id) || DRINKS[0];
+      }
+
+      function calcProfileGoal(d) {
+        const base = Math.round((d.weight * GENDERS[d.genderIdx].factor) / 50) * 50;
+        return Math.max(1500, base + GOALS[d.goalIdx].bonus + ACTIVITIES[d.actIdx].bonus);
+      }
+
+      function getActiveGoal() {
+        if (settings.customGoal && settings.customGoal >= 1000) return settings.customGoal;
+        return profile ? profile.dailyGoal : 2500;
+      }
+
+      function getTodayLogs() {
+        const tk = todayKey();
+        return allLogs.filter(l => l.date === tk);
+      }
+
+      function calcNetHydration(item) {
+        const d = getDrink(item.type);
+        return Math.round(Number(item.ml) * d.factor);
+      }
+
       function getMlLastHour() {
         const now = new Date();
         const nowMin = now.getHours() * 60 + now.getMinutes();
-        return logs.reduce((sum, item) => {
+        return getTodayLogs().reduce((sum, item) => {
           if (!item.time || !item.time.includes(':')) return sum;
-          const [h, m] = item.time.split(':').map(Number);
-          const itemMin = h * 60 + m;
+          const parts = item.time.split(':').map(Number);
+          const itemMin = parts[0] * 60 + parts[1];
           const diff = nowMin - itemMin;
-          if (diff >= 0 && diff <= 60) return sum + Number(item.ml);
+          if (diff >= 0 && diff <= 60) return sum + Math.max(0, Number(item.ml));
           return sum;
         }, 0);
       }
 
-      // Thema
-      function updateThemeBtn() {
-        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-        document.getElementById('themeBtn').textContent = isDark ? '☀️ Light' : '🌙 Sorrento';
-        const metaTheme = document.querySelector('meta[name="theme-color"]');
-        if (metaTheme) metaTheme.setAttribute('content', isDark ? '#2B231C' : '#FDE7D2');
+      function mascotHtml(src, label, tall) {
+        const fallbackImg = (profile && profile.gender === 'vrouw') ? ASSETS.gender_vrouw
+                          : (profile && profile.gender === 'anders') ? ASSETS.gender_anders
+                          : ASSETS.gender_man;
+        return `
+          <div class="mascot-frame ${tall ? 'tall' : ''}">
+            <img class="mascot-img" src="${src}" alt="${label}"
+              onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='${fallbackImg}';}else{this.style.display='none';this.nextElementSibling.style.display='block';}" />
+            <div class="mascot-fallback" style="display:none;">
+              ${label}<br><small style="opacity:0.72;">(${src})</small>
+            </div>
+          </div>`;
       }
+
+      // THEMA
+      function applyTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        const btn = document.getElementById('themeBtn');
+        const meta = document.getElementById('metaThemeColor');
+        if (theme === 'dark') {
+          btn.textContent = '☀️ Light';
+          if (meta) meta.setAttribute('content', '#2B231C');
+        } else {
+          btn.textContent = '🌙 Sorrento';
+          if (meta) meta.setAttribute('content', '#FDE7D2');
+        }
+      }
+
       document.getElementById('themeBtn').addEventListener('click', () => {
         const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-        document.documentElement.setAttribute('data-theme', next);
-        try { localStorage.setItem('cm_theme', next); } catch (e) {}
-        updateThemeBtn();
+        localStorage.setItem(STORE_THEME, next);
+        applyTheme(next);
       });
-      try {
-        const saved = localStorage.getItem('cm_theme');
-        if (saved) document.documentElement.setAttribute('data-theme', saved);
-      } catch (e) {}
-      updateThemeBtn();
 
-      // Onboarding
+      const savedTheme = localStorage.getItem(STORE_THEME) || 'dark';
+      applyTheme(savedTheme);
+
+      document.getElementById('todayDateLabel').textContent = formatDateNL(new Date());
+
+      // ONBOARDING (4 STAPPEN)
       const onboardingEl = document.getElementById('onboarding');
       const onboardingCard = document.getElementById('onboardingCard');
 
@@ -706,32 +1532,30 @@
         const idx = draft[idxKey];
         const item = items[idx];
         const dotsHtml = items.map((_, i) =>
-          `<button type="button" class="mini-dot ${i === idx ? 'active' : ''}" data-dot="${i}"></button>`
+          `<button type="button" class="mini-dot ${i === idx ? 'active' : ''}" data-dot="${i}" aria-label="Optie ${i + 1}"></button>`
         ).join('');
 
         onboardingCard.innerHTML = `
           <h2 class="section-title">${title}</h2>
           <div class="carousel-shell" id="swipeZone">
-            <button type="button" class="arrow-btn" id="prevOptBtn">←</button>
+            <button type="button" class="arrow-btn" id="prevOptBtn" aria-label="Vorige optie">←</button>
             <div class="carousel-card">
               ${mascotHtml(item.img, item.title, true)}
               <h3>${item.title}</h3>
               <p>${item.desc}</p>
               ${showBonus ? `<span class="bonus-tag">+${item.bonus} ml / dag</span>` : ''}
             </div>
-            <button type="button" class="arrow-btn" id="nextOptBtn">→</button>
+            <button type="button" class="arrow-btn" id="nextOptBtn" aria-label="Volgende optie">→</button>
           </div>
           <div class="mini-dots">${dotsHtml}</div>
+          ${step === 3 ? `
+            <div class="goal-preview-box">
+              <span>Jouw berekende dagdoel</span>
+              <strong>${calcProfileGoal(draft).toLocaleString('nl-BE')} ml / dag</strong>
+            </div>` : ''}
           <button type="button" class="primary-btn" id="nextStepBtn">${step === 3 ? 'Start CitroenMeter' : 'Volgende'}</button>
           ${step > 0 ? '<button type="button" class="secondary-btn" id="prevStepBtn">Vorige</button>' : ''}
         `;
-
-        if (step === 3) {
-          const preview = document.createElement('div');
-          preview.style.cssText = 'text-align:center; margin-bottom:12px; padding:10px; border-radius:14px; background:var(--card-elev); border:1.5px solid var(--border);';
-          preview.innerHTML = `<span style="font-size:0.8rem; color:var(--text-muted);">Jouw berekende dagdoel</span><div style="font-size:1.35rem; font-weight:800; color:var(--green);">${calcGoal(draft).toLocaleString('nl-BE')} ml / dag</div>`;
-          onboardingCard.insertBefore(preview, document.getElementById('nextStepBtn'));
-        }
 
         document.getElementById('prevOptBtn').addEventListener('click', () => {
           draft[idxKey] = (draft[idxKey] - 1 + items.length) % items.length;
@@ -749,10 +1573,12 @@
         });
 
         const zone = document.getElementById('swipeZone');
-        zone.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+        zone.addEventListener('touchstart', e => {
+          touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
         zone.addEventListener('touchend', e => {
           const diff = e.changedTouches[0].screenX - touchStartX;
-          if (Math.abs(diff) > 40) {
+          if (Math.abs(diff) > 38) {
             draft[idxKey] = diff < 0
               ? (draft[idxKey] + 1) % items.length
               : (draft[idxKey] - 1 + items.length) % items.length;
@@ -761,11 +1587,20 @@
         }, { passive: true });
 
         document.getElementById('nextStepBtn').addEventListener('click', () => {
-          if (step < 3) { step++; renderStep(); }
-          else finishOnboarding();
+          if (step < 3) {
+            step++;
+            renderStep();
+          } else {
+            finishOnboarding();
+          }
         });
         const prevBtn = document.getElementById('prevStepBtn');
-        if (prevBtn) prevBtn.addEventListener('click', () => { step--; renderStep(); });
+        if (prevBtn) {
+          prevBtn.addEventListener('click', () => {
+            step--;
+            renderStep();
+          });
+        }
       }
 
       function renderStep() {
@@ -815,18 +1650,20 @@
           weight: draft.weight,
           goal: GOALS[draft.goalIdx].id,
           activity: ACTIVITIES[draft.actIdx].id,
-          dailyGoal: calcGoal(draft)
+          dailyGoal: calcProfileGoal(draft)
         };
-        try { localStorage.setItem('cm_profile_v4', JSON.stringify(profile)); } catch (e) {}
+        saveJSON(STORE_PROFILE, profile);
         onboardingEl.classList.add('hidden');
-        renderApp();
+        renderAll();
+        showToast('Profiel opgeslagen!');
       }
 
-      // Modal (Toevoegen & Bewerken)
+      // MODAL: TOEVOEGEN EN BEWERKEN
       const modalEl = document.getElementById('drinkModal');
       const modalTypeEl = document.getElementById('modalType');
       const modalRangeEl = document.getElementById('modalRange');
       const modalVolumeLabel = document.getElementById('modalVolumeLabel');
+      const modalHydrationNote = document.getElementById('modalHydrationNote');
       const modalTimeEl = document.getElementById('modalTime');
       const saveModalBtn = document.getElementById('saveModalBtn');
       const deleteModalBtn = document.getElementById('deleteModalBtn');
@@ -837,36 +1674,44 @@
         ).join('');
       }
 
-      function setModalVolume(val) {
-        const clamped = Math.min(1000, Math.max(50, Number(val) || 250));
-        modalRangeEl.value = clamped;
-        modalVolumeLabel.textContent = clamped + ' ml';
+      function updateModalPreview() {
+        const ml = Number(modalRangeEl.value);
+        const d = getDrink(modalTypeEl.value);
+        const net = Math.round(ml * d.factor);
+        modalVolumeLabel.textContent = ml + ' ml';
+        const sign = net >= 0 ? '+' : '';
+        modalHydrationNote.textContent = `Netto hydratatie: ${sign}${net} ml (${Math.round(d.factor * 100)}%)`;
+        document.querySelectorAll('#quickMlChips .chip-btn').forEach(btn => {
+          btn.classList.toggle('active', Number(btn.getAttribute('data-ml')) === ml);
+        });
       }
 
       function openAddModal(drinkId) {
-        const d = DRINKS.find(x => x.id === drinkId) || DRINKS[0];
+        const d = getDrink(drinkId);
         modalMode = 'add';
         editingId = null;
         document.getElementById('modalTitle').textContent = d.name + ' toevoegen';
         populateTypeSelect(d.id);
-        setModalVolume(d.ml);
+        modalRangeEl.value = d.ml;
         modalTimeEl.value = nowHHMM();
         saveModalBtn.textContent = 'Toevoegen';
         deleteModalBtn.classList.add('hidden');
+        updateModalPreview();
         modalEl.classList.add('open');
       }
 
       function openEditModal(id) {
-        const item = logs.find(l => l.id === id);
+        const item = allLogs.find(l => l.id === id);
         if (!item) return;
         modalMode = 'edit';
         editingId = id;
         document.getElementById('modalTitle').textContent = 'Drankje aanpassen';
         populateTypeSelect(item.type);
-        setModalVolume(item.ml);
+        modalRangeEl.value = item.ml;
         modalTimeEl.value = item.time;
         saveModalBtn.textContent = 'Opslaan';
         deleteModalBtn.classList.remove('hidden');
+        updateModalPreview();
         modalEl.classList.add('open');
       }
 
@@ -875,99 +1720,193 @@
         editingId = null;
       }
 
-      modalRangeEl.addEventListener('input', () => setModalVolume(modalRangeEl.value));
-      document.querySelectorAll('[data-ml]').forEach(btn => {
-        btn.addEventListener('click', () => setModalVolume(btn.getAttribute('data-ml')));
+      modalRangeEl.addEventListener('input', updateModalPreview);
+      modalTypeEl.addEventListener('change', updateModalPreview);
+      document.querySelectorAll('#quickMlChips .chip-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          modalRangeEl.value = btn.getAttribute('data-ml');
+          updateModalPreview();
+        });
+      });
+      document.getElementById('setNowBtn').addEventListener('click', () => {
+        modalTimeEl.value = nowHHMM();
       });
 
       saveModalBtn.addEventListener('click', () => {
         const type = modalTypeEl.value;
-        const ml = Number(modalRangeEl.value);
+        const ml = Math.max(10, Number(modalRangeEl.value) || 250);
         const time = modalTimeEl.value || nowHHMM();
+        const tk = todayKey();
+
         if (modalMode === 'add') {
-          logs.unshift({ id: Date.now() + Math.random(), type, ml, time });
+          allLogs.unshift({ id: Date.now() + Math.floor(Math.random() * 1000), date: tk, type, ml, time });
         } else {
-          const item = logs.find(l => l.id === editingId);
-          if (item) { item.type = type; item.ml = ml; item.time = time; }
+          const item = allLogs.find(l => l.id === editingId);
+          if (item) {
+            item.type = type;
+            item.ml = ml;
+            item.time = time;
+          }
         }
-        logs.sort((a, b) => b.time.localeCompare(a.time));
-        try { localStorage.setItem('cm_logs_v4', JSON.stringify(logs)); } catch (e) {}
+
+        allLogs.sort((a, b) => (b.date + b.time).localeCompare(a.date + a.time));
+        saveJSON(STORE_LOGS, allLogs);
         closeModal();
-        renderApp();
+        renderAll();
+
+        const mlHour = getMlLastHour();
+        if (mlHour > settings.maxMlPerHour) {
+          showToast(`Rustig aan! ${mlHour} ml in het laatste uur`, true);
+        } else {
+          showToast(modalMode === 'add' ? `${getDrink(type).name} (+${ml} ml) toegevoegd` : 'Logje aangepast');
+        }
       });
 
       deleteModalBtn.addEventListener('click', () => {
-        logs = logs.filter(l => l.id !== editingId);
-        try { localStorage.setItem('cm_logs_v4', JSON.stringify(logs)); } catch (e) {}
+        allLogs = allLogs.filter(l => l.id !== editingId);
+        saveJSON(STORE_LOGS, allLogs);
         closeModal();
-        renderApp();
+        renderAll();
+        showToast('Logje verwijderd');
       });
 
       document.getElementById('cancelModalBtn').addEventListener('click', closeModal);
-      modalEl.addEventListener('click', e => { if (e.target === modalEl) closeModal(); });
+      modalEl.addEventListener('click', e => {
+        if (e.target === modalEl) closeModal();
+      });
 
-      // Tabs
-      document.getElementById('navHome').addEventListener('click', () => {
-        document.getElementById('tab-home').classList.remove('hidden');
-        document.getElementById('tab-profile').classList.add('hidden');
-        document.getElementById('navHome').classList.add('active');
-        document.getElementById('navProfile').classList.remove('active');
+      // NAVIGATIE TABS
+      const tabs = [
+        { btn: 'navHome', panel: 'tab-home' },
+        { btn: 'navStats', panel: 'tab-stats' },
+        { btn: 'navProfile', panel: 'tab-profile' }
+      ];
+
+      function switchTab(activeBtnId) {
+        tabs.forEach(t => {
+          const isActive = t.btn === activeBtnId;
+          document.getElementById(t.btn).classList.toggle('active', isActive);
+          document.getElementById(t.panel).classList.toggle('hidden', !isActive);
+        });
+        if (activeBtnId === 'navStats') renderStats();
+        if (activeBtnId === 'navProfile') renderProfile();
+      }
+
+      tabs.forEach(t => {
+        document.getElementById(t.btn).addEventListener('click', () => switchTab(t.btn));
       });
-      document.getElementById('navProfile').addEventListener('click', () => {
-        document.getElementById('tab-home').classList.add('hidden');
-        document.getElementById('tab-profile').classList.remove('hidden');
-        document.getElementById('navHome').classList.remove('active');
-        document.getElementById('navProfile').classList.add('active');
-      });
+
+      // INSTELLINGEN & GEGEVENS
       document.getElementById('reopenOnboardingBtn').addEventListener('click', () => openOnboarding(true));
 
-      function renderApp() {
-        const goal = profile ? profile.dailyGoal : 2500;
-        const total = logs.reduce((s, l) => s + Number(l.ml), 0);
-        const pct = Math.min(100, Math.round((total / goal) * 100));
+      document.getElementById('saveSettingsBtn').addEventListener('click', () => {
+        const maxH = Math.max(400, Math.min(2500, Number(document.getElementById('maxPerHourInput').value) || 1000));
+        const customG = Math.max(0, Math.min(6000, Number(document.getElementById('customGoalInput').value) || 0));
+        settings.maxMlPerHour = maxH;
+        settings.customGoal = customG;
+        saveJSON(STORE_SETTINGS, settings);
+        renderAll();
+        showToast('Instellingen opgeslagen');
+      });
+
+      document.getElementById('exportJsonBtn').addEventListener('click', () => {
+        const payload = JSON.stringify({ profile, settings, logs: allLogs }, null, 2);
+        const blob = new Blob([payload], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'citroenmeter_export_' + todayKey() + '.json';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast('Export gedownload');
+      });
+
+      document.getElementById('clearTodayBtn').addEventListener('click', () => {
+        if (!confirm('Alle logjes van vandaag verwijderen?')) return;
+        const tk = todayKey();
+        allLogs = allLogs.filter(l => l.date !== tk);
+        saveJSON(STORE_LOGS, allLogs);
+        renderAll();
+        showToast('Vandaag gewist');
+      });
+
+      // RENDER FUNCTIES
+      function renderHome() {
+        const goal = getActiveGoal();
+        const todayLogs = getTodayLogs();
+        const gross = todayLogs.reduce((s, l) => s + Number(l.ml), 0);
+        const net = todayLogs.reduce((s, l) => s + calcNetHydration(l), 0);
+        const pct = Math.max(0, Math.min(100, Math.round((Math.max(0, net) / goal) * 100)));
         const mlLastHour = getMlLastHour();
 
         const badge = document.getElementById('statusBadge');
+        const fill = document.getElementById('progressFill');
+        const hourPill = document.getElementById('hourPill');
+        const overAlert = document.getElementById('overAlert');
+        const overAlertText = document.getElementById('overAlertText');
+
         badge.className = 'status-badge';
+        fill.className = 'progress-fill';
+        hourPill.textContent = `Laatste uur: ${mlLastHour.toLocaleString('nl-BE')} ml`;
+        hourPill.classList.toggle('danger', mlLastHour > settings.maxMlPerHour);
+
         let heroSrc = ASSETS.status_voldoende;
         let heroLabel = 'Voldoende';
         let subText = '';
 
-        if (mlLastHour > MAX_ML_PER_HOUR) {
-          badge.textContent = 'TE VEEL — RUSTIG AAN';
+        if (mlLastHour > settings.maxMlPerHour) {
+          badge.textContent = 'OVERBELAST — TE VEEL';
           badge.classList.add('over');
+          fill.classList.add('over');
           heroSrc = ASSETS.status_teveel;
-          heroLabel = 'Te veel per uur';
-          subText = `${mlLastHour.toLocaleString('nl-BE')} ml in het laatste uur — neem even pauze`;
-        } else if (pct < 40) {
-          badge.textContent = 'WATERTEKORT';
-          badge.classList.add('warn');
-          heroSrc = ASSETS.status_watertekort;
-          heroLabel = 'Watertekort';
-        } else if (pct < 100) {
-          badge.textContent = 'VOLDOENDE';
+          heroLabel = 'Overbelast — te veel per uur';
+          subText = `Je dronk ${mlLastHour.toLocaleString('nl-BE')} ml in het laatste uur (grens: ${settings.maxMlPerHour.toLocaleString('nl-BE')} ml).`;
+          overAlert.classList.remove('hidden');
+          overAlertText.textContent = `Rustig aan: meer dan ${settings.maxMlPerHour.toLocaleString('nl-BE')} ml per uur is veel voor je nieren. Neem even een pauze.`;
         } else {
-          badge.textContent = 'RESERVE';
-          badge.classList.add('reserve');
-          heroSrc = ASSETS.status_reserve;
-          heroLabel = 'Reserve';
+          overAlert.classList.add('hidden');
+          if (pct < 40) {
+            badge.textContent = 'WATERTEKORT';
+            badge.classList.add('warn');
+            fill.classList.add('warn');
+            heroSrc = ASSETS.status_watertekort;
+            heroLabel = 'Watertekort';
+          } else if (pct < 100) {
+            badge.textContent = 'VOLDOENDE';
+            heroSrc = ASSETS.status_voldoende;
+            heroLabel = 'Voldoende';
+          } else {
+            badge.textContent = 'RESERVE';
+            badge.classList.add('reserve');
+            heroSrc = ASSETS.status_reserve;
+            heroLabel = 'Reserve';
+          }
         }
 
         document.getElementById('heroMascot').innerHTML = mascotHtml(heroSrc, heroLabel, false);
-        document.getElementById('batteryText').textContent = `${total.toLocaleString('nl-BE')} / ${goal.toLocaleString('nl-BE')} ml (${pct}%)`;
-        document.getElementById('progressFill').style.width = pct + '%';
-        const left = Math.max(0, goal - total);
+        document.getElementById('batteryMain').textContent = `${Math.max(0, net).toLocaleString('nl-BE')} / ${goal.toLocaleString('nl-BE')} ml`;
+        document.getElementById('batteryPct').textContent = pct + '%';
+        fill.style.width = pct + '%';
+
+        const left = Math.max(0, goal - Math.max(0, net));
         document.getElementById('batterySub').textContent = subText || (left > 0
           ? `Nog ${left.toLocaleString('nl-BE')} ml te gaan vandaag`
-          : 'Dagdoel bereikt — lekker bezig!');
+          : 'Dagdoel bereikt — goed bezig!');
 
+        document.getElementById('statGross').textContent = gross.toLocaleString('nl-BE') + ' ml';
+        document.getElementById('statNet').textContent = Math.max(0, net).toLocaleString('nl-BE') + ' ml';
+        document.getElementById('statCount').textContent = todayLogs.length;
+
+        // 2-koloms snel loggen
         const grid = document.getElementById('drinkGrid');
         grid.innerHTML = DRINKS.map(d => `
           <button class="drink-btn" type="button" data-drink="${d.id}">
             <div class="drink-icon" style="color:var(${d.colorVar});">${d.icon}</div>
             <div class="drink-meta">
               <span class="drink-name">${d.name}</span>
-              <span class="drink-ml" style="color:var(${d.colorVar});">Kies ml & uur</span>
+              <span class="drink-sub" style="color:var(${d.colorVar});">Kies ml &amp; uur</span>
             </div>
           </button>
         `).join('');
@@ -975,23 +1914,28 @@
           btn.addEventListener('click', () => openAddModal(btn.getAttribute('data-drink')));
         });
 
+        // Logboek vandaag
         const list = document.getElementById('logList');
-        if (!logs.length) {
-          list.innerHTML = '<p style="text-align:center; font-size:0.86rem; color:var(--text-muted); margin:6px 0;">Nog niets gelogd vandaag.</p>';
+        if (!todayLogs.length) {
+          list.innerHTML = '<div class="empty-state">Nog niets gelogd vandaag. Kies hierboven een drankje!</div>';
         } else {
-          list.innerHTML = logs.map(item => {
-            const d = DRINKS.find(x => x.id === item.type) || DRINKS[0];
+          list.innerHTML = todayLogs.map(item => {
+            const d = getDrink(item.type);
+            const netItem = calcNetHydration(item);
             return `
               <div class="log-item" data-log="${item.id}">
                 <div class="log-left">
-                  <div style="color:var(${d.colorVar});">${d.icon}</div>
+                  <div class="log-icon" style="color:var(${d.colorVar});">${d.icon}</div>
                   <div class="log-info">
                     <strong>${d.name}</strong>
                     <span>${item.time}</span>
                   </div>
                 </div>
                 <div class="log-right">
-                  <span style="color:var(${d.colorVar});">+${item.ml} ml</span>
+                  <div>
+                    <span class="log-ml" style="color:var(${d.colorVar});">${item.ml} ml</span>
+                    <span class="log-hyd">${netItem >= 0 ? '+' : ''}${netItem} netto</span>
+                  </div>
                   <span class="edit-pill">Aanpassen</span>
                 </div>
               </div>
@@ -1001,25 +1945,103 @@
             row.addEventListener('click', () => openEditModal(Number(row.getAttribute('data-log'))));
           });
         }
+      }
 
-        if (profile) {
-          const g = GOALS.find(x => x.id === profile.goal) || GOALS[0];
-          const a = ACTIVITIES.find(x => x.id === profile.activity) || ACTIVITIES[0];
-          document.getElementById('profileSummary').innerHTML = `
-            <div><strong>Geslacht:</strong> ${profile.gender}</div>
-            <div><strong>Gewicht:</strong> ${profile.weight} kg</div>
-            <div><strong>Doel:</strong> ${g.title}</div>
-            <div><strong>Activiteit (WHO):</strong> ${a.title}</div>
-            <div style="margin-top:8px;"><strong>Dagelijks waterdoel:</strong> ${profile.dailyGoal.toLocaleString('nl-BE')} ml</div>
-            <div><strong>Max. per uur (waarschuwing):</strong> ${MAX_ML_PER_HOUR.toLocaleString('nl-BE')} ml</div>
-          `;
+      function renderStats() {
+        const goal = getActiveGoal();
+        document.getElementById('statsGoalLabel').textContent = `Doel: ${goal.toLocaleString('nl-BE')} ml`;
+
+        const dayNames = ['zo', 'ma', 'di', 'wo', 'do', 'vr', 'za'];
+        const days = [];
+        for (let i = 6; i >= 0; i--) {
+          const d = new Date();
+          d.setDate(d.getDate() - i);
+          const key = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+          const dayNet = allLogs
+            .filter(l => l.date === key)
+            .reduce((s, l) => s + Math.max(0, calcNetHydration(l)), 0);
+          days.push({ label: dayNames[d.getDay()], net: dayNet });
+        }
+
+        const maxVal = Math.max(goal, ...days.map(x => x.net), 1000);
+        document.getElementById('weekChart').innerHTML = days.map(d => {
+          const h = Math.max(3, Math.round((d.net / maxVal) * 100));
+          return `
+            <div class="bar-col">
+              <div class="bar-track">
+                <div class="bar-fill ${d.net >= goal ? 'hit' : ''}" style="height:${h}%;"></div>
+              </div>
+              <span class="bar-label">${d.label}</span>
+            </div>`;
+        }).join('');
+
+        const totalWeek = days.reduce((s, x) => s + x.net, 0);
+        const avg = Math.round(totalWeek / 7);
+        const hit = days.filter(x => x.net >= goal).length;
+        const best = Math.max(...days.map(x => x.net));
+
+        document.getElementById('statAvg').textContent = avg.toLocaleString('nl-BE') + ' ml';
+        document.getElementById('statDaysHit').textContent = `${hit} / 7`;
+        document.getElementById('statBest').textContent = best.toLocaleString('nl-BE') + ' ml';
+
+        // Breakdown vandaag
+        const todayLogs = getTodayLogs();
+        const byType = {};
+        todayLogs.forEach(l => {
+          byType[l.type] = (byType[l.type] || 0) + Number(l.ml);
+        });
+        const entries = Object.entries(byType).sort((a, b) => b[1] - a[1]);
+        const bd = document.getElementById('drinkBreakdown');
+        if (!entries.length) {
+          bd.innerHTML = '<div class="empty-state">Nog geen gegevens voor vandaag.</div>';
+        } else {
+          bd.innerHTML = entries.map(([type, ml]) => {
+            const d = getDrink(type);
+            return `
+              <div class="breakdown-row">
+                <div class="breakdown-name">
+                  <span class="breakdown-dot" style="background:var(${d.colorVar});"></span>
+                  <span>${d.name}</span>
+                </div>
+                <strong>${ml.toLocaleString('nl-BE')} ml</strong>
+              </div>`;
+          }).join('');
         }
       }
 
-      if (!profile) openOnboarding(false);
-      renderApp();
+      function renderProfile() {
+        const box = document.getElementById('profileSummary');
+        if (!profile) {
+          box.innerHTML = '<div class="empty-state">Nog geen profiel ingesteld.</div>';
+        } else {
+          const g = GENDERS.find(x => x.id === profile.gender) || GENDERS[0];
+          const gl = GOALS.find(x => x.id === profile.goal) || GOALS[0];
+          const a = ACTIVITIES.find(x => x.id === profile.activity) || ACTIVITIES[0];
+          box.innerHTML = `
+            <div class="profile-row"><span>Geslacht</span><strong>${g.title}</strong></div>
+            <div class="profile-row"><span>Gewicht</span><strong>${profile.weight} kg</strong></div>
+            <div class="profile-row"><span>Doel</span><strong>${gl.title}</strong></div>
+            <div class="profile-row"><span>WHO-activiteit</span><strong>${a.title}</strong></div>
+            <div class="profile-row"><span>Berekend dagdoel</span><strong style="color:var(--green);">${profile.dailyGoal.toLocaleString('nl-BE')} ml</strong></div>
+            <div class="profile-row"><span>Actief dagdoel</span><strong>${getActiveGoal().toLocaleString('nl-BE')} ml</strong></div>
+          `;
+        }
+        document.getElementById('maxPerHourInput').value = settings.maxMlPerHour;
+        document.getElementById('customGoalInput').value = settings.customGoal || 0;
+      }
 
-      // PWA Service Worker registratie
+      function renderAll() {
+        renderHome();
+        renderStats();
+        renderProfile();
+      }
+
+      if (!profile) {
+        openOnboarding(false);
+      }
+      renderAll();
+
+      // Service Worker registratie voor PWA-installatie
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', () => {
           navigator.serviceWorker.register('sw.js').catch(() => {});
